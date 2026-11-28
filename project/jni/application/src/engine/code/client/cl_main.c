@@ -3792,8 +3792,8 @@ void CL_Init( void ) {
 
 	j_pitch =        Cvar_Get ("j_pitch",        "0.022", CVAR_ARCHIVE);
 	j_yaw =          Cvar_Get ("j_yaw",          "-0.022", CVAR_ARCHIVE);
-	j_forward =      Cvar_Get ("j_forward",      "-0.25", CVAR_ARCHIVE);
-	j_side =         Cvar_Get ("j_side",         "0.25", CVAR_ARCHIVE);
+	j_forward =      Cvar_Get ("j_forward",      "-0.28", CVAR_ARCHIVE);
+	j_side =         Cvar_Get ("j_side",         "0.28", CVAR_ARCHIVE);
 	j_up =           Cvar_Get ("j_up",           "1", CVAR_ARCHIVE);
 
 	j_androidJoystickJumpTime = Cvar_Get ("j_androidJoystickJumpTime", "300", CVAR_ARCHIVE);
@@ -3805,7 +3805,7 @@ void CL_Init( void ) {
 	in_gyroscopeSensitivity = Cvar_Get ("in_gyroscopeSensitivity", "2", CVAR_ARCHIVE);
 	in_gyroscopeAxesSwap = Cvar_Get ("in_gyroscopeAxesSwap", "0", CVAR_ARCHIVE);
 	in_swipeAngle = Cvar_Get ("in_swipeAngle", "180", CVAR_ARCHIVE);
-	in_swipeSensitivity = Cvar_Get ("in_swipeSensitivity", "25", CVAR_ARCHIVE);
+	in_swipeSensitivity = Cvar_Get ("in_swipeSensitivity", "18", CVAR_ARCHIVE);
 	r_cardboardStereo = Cvar_Get ("r_cardboardStereo", getenv("CARDBOARD_VR") ? "1" : "0", 0);
 
 	cl_touchscreenVmCallbacks = Cvar_Get ("cl_touchscreenVmCallbacks", "0", 0);
