@@ -3175,8 +3175,12 @@ static void UI_Update(const char *name) {
 				trap_Cvar_SetValue( "r_lodbias", 0 );
 				trap_Cvar_SetValue( "r_colorbits", 32 );
 				trap_Cvar_SetValue( "r_depthbits", 24 );
-				trap_Cvar_SetValue( "r_picmip", 0 );
-				trap_Cvar_SetValue( "r_mode", 4 );
+					trap_Cvar_SetValue( "r_picmip", 0 );
+					trap_Cvar_SetValue( "r_ext_texture_filter_anisotropic", 1 );
+					trap_Cvar_SetValue( "r_ext_max_anisotropy", 16 );
+					trap_Cvar_SetValue( "r_ext_multisample", 4 );
+					trap_Cvar_SetValue( "r_simpleMipMaps", 0 );
+					trap_Cvar_SetValue( "r_mode", 4 );
 				trap_Cvar_SetValue( "r_texturebits", 32 );
 				trap_Cvar_SetValue( "r_fastSky", 0 );
 				trap_Cvar_SetValue( "r_inGameVideo", 1 );
@@ -6074,4 +6078,3 @@ static void UI_StartServerRefresh(qboolean full)
 		}
 	}
 }
-
