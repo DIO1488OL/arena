@@ -152,7 +152,7 @@ static void UI_Challenges_Init( void ) {
 	challenges.banner.generic.flags		= QMF_CENTER_JUSTIFY;
 	challenges.banner.generic.x			= 320;
 	challenges.banner.generic.y			= 16;
-	challenges.banner.string			= "STATISTICS";
+	challenges.banner.string			= "СТАТИСТИКА";
 	challenges.banner.color				= color_white;
 	challenges.banner.style				= UI_CENTER;
 

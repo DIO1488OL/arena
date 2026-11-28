@@ -120,7 +120,7 @@
 <string name="mouse_relative_accel">Ускорение движения мыши</string>
 <string name="downloads">Загрузки</string>
 <string name="video_separatethread">Отдельный поток для видео, увеличит FPS на некоторых устройствах</string>
-<string name="text_edit_click_here">Нажмите, чтобы ввести текст, нажмите Назад, когда закончите</string>
+<string name="text_edit_click_here">Введите ник и нажмите «Готово»</string>
 <string name="display_size_mouse">Настройка размера дисплея</string>
 <string name="display_size">Размер дисплея</string>
 <string name="display_size_large">Большой (таблетка)</string>
@@ -150,10 +150,10 @@
 <string name="mouse_hover_jitter_filter">Фильтровать дрожание при поднесении стилуса/пальца к экрану</string>
 <string name="remap_hwkeys_select_simple">Выберите действие</string>
 <string name="remap_hwkeys_select_more_keys">Показать все коды кнопок</string>
-<string name="mouse_gyroscope_mouse">Control mouse with gyroscope</string>
-<string name="mouse_gyroscope_mouse_sensitivity">Gyroscope sensitivity</string>
-<string name="mouse_finger_hover">Finger hover</string>
-<string name="mouse_subframe_touch_events">Multiple touch events per video frame</string>
+<string name="mouse_gyroscope_mouse">Управлять мышью гироскопом</string>
+<string name="mouse_gyroscope_mouse_sensitivity">Чувствительность гироскопа</string>
+<string name="mouse_finger_hover">Наведение пальца</string>
+<string name="mouse_subframe_touch_events">Несколько касаний за кадр</string>
 <string name="screenkb_floating_joystick">Floating joystick</string>
 <string name="video_orientation_vertical">Portrait/vertical screen orientation</string>
 <string name="video_bpp_24">24 bpp screen color depth</string>

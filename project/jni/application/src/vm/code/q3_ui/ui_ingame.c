@@ -128,7 +128,7 @@ void InGame_Event( void *ptr, int notification ) {
 		break;
 
 	case ID_QUIT:
-		UI_ConfirmMenu( "EXIT GAME?",  0, InGame_QuitAction );
+		UI_ConfirmMenu( "ВЫЙТИ ИЗ ИГРЫ?",  0, InGame_QuitAction );
 		break;
 
 	case ID_SERVERINFO:
@@ -296,7 +296,7 @@ void InGame_MenuInit( void ) {
 	s_ingame.setup.generic.y			= y;
 	s_ingame.setup.generic.id			= ID_SETUP;
 	s_ingame.setup.generic.callback		= InGame_Event; 
-	s_ingame.setup.string				= "SETTINGS";
+	s_ingame.setup.string				= "НАСТРОЙКИ";
 	s_ingame.setup.color				= color_red;
 	s_ingame.setup.style				= UI_CENTER|UI_SMALLFONT;
 

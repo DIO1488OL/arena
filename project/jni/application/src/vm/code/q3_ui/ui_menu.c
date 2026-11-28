@@ -84,17 +84,17 @@ typedef struct {
 static errorMessage_t s_errorMessage;
 
 static const char *s_main_aimingmode_items[] = {
-	"shoot button",
-	"tap to shoot",
-	"floating crosshair",
-	"shoot under finger",
-	"aim under finger",
-	"autoshoot",
+	"кнопка огня",
+	"касание для огня",
+	"плавающий прицел",
+	"огонь под пальцем",
+	"прицел под пальцем",
+	"автоогонь",
 	NULL
 };
 
 static const char *main_voicechat_items[] = {
-	"off", "shake and talk", "listen only", NULL
+	"выкл.", "говорить встряхиванием", "только слушать", NULL
 };
 
 /*
@@ -197,7 +197,8 @@ MainMenu_Cache
 ===============
 */
 void MainMenu_Cache( void ) {
-	s_main.bannerModel = trap_R_RegisterModel( MAIN_BANNER_MODEL );
+	/* The upstream banner is intentionally not loaded: it contains unwanted branding. */
+	s_main.bannerModel = 0;
 	s_main.cardboardVRicon = trap_R_RegisterShaderNoMip( "gfx/2d/cardboard-vr-icon" );
 }
 
@@ -263,17 +264,21 @@ static void Main_MenuDraw( void ) {
 		adjust = 5.0 * sin( (float)uis.realtime / 5000 );
 		VectorSet( angles, 0, 180 + adjust, 0 );
 		AnglesToAxis( angles, ent.axis );
-		ent.hModel = s_main.bannerModel;
+		/* Do not render the upstream OpenArena banner. */
+		if (s_main.bannerModel) ent.hModel = s_main.bannerModel;
 		VectorCopy( origin, ent.origin );
 		VectorCopy( origin, ent.lightingOrigin );
 		ent.renderfx = RF_LIGHTING_ORIGIN | RF_NOSHADOW;
 		VectorCopy( ent.origin, ent.oldorigin );
 
-		trap_R_AddRefEntityToScene( &ent );
-
-		trap_R_RenderScene( &refdef );
+		if (s_main.bannerModel) {
+			trap_R_AddRefEntityToScene( &ent );
+			trap_R_RenderScene( &refdef );
+		}
 	}
-	
+	/* Local identity: never show the upstream banner or its credits. */
+	UI_DrawProportionalString( 320, 38, "АРЕНА", UI_CENTER|UI_GIANTFONT|UI_DROPSHADOW, color_white );
+	UI_DrawProportionalString( 320, 88, "ЛОРД БРАНДО", UI_CENTER|UI_SMALLFONT|UI_DROPSHADOW, color );
 	if (strlen(s_errorMessage.errorMessage))
 	{
 		UI_DrawProportionalString_AutoWrapped( 320, 192, 600, 20, s_errorMessage.errorMessage, UI_CENTER|UI_SMALLFONT|UI_DROPSHADOW, menu_text_color );
@@ -288,13 +293,7 @@ static void Main_MenuDraw( void ) {
 	UI_SetColor( Menu_ItemAtCursor(&s_main.menu) == &s_main.cardboardVR.generic ? color_white : text_color_normal );
 	UI_DrawHandlePic( s_main.cardboardVR.generic.x - 70, s_main.cardboardVR.generic.y - SMALLCHAR_HEIGHT / 4 - 1, 32, 32, s_main.cardboardVRicon );
 
-			UI_DrawProportionalString( 320, 372, "", UI_CENTER|UI_SMALLFONT, color );
 			UI_DrawString( 320, 390, "Арена — Лорд Брандо", UI_CENTER|UI_SMALLFONT, color );
-                
-                //Draw version.
-                UI_DrawString( 640-40, 480-14, "^7OAX", UI_SMALLFONT, color );
-                if((int)trap_Cvar_VariableValue("protocol")!=71)
-                    UI_DrawString( 0, 480-14, va("^7Protocol: %i",(int)trap_Cvar_VariableValue("protocol")), UI_SMALLFONT, color);
 }
 
 
@@ -376,7 +375,7 @@ void UI_MainMenu( void ) {
 	s_main.singleplayer.generic.y			= y;
 	s_main.singleplayer.generic.id			= ID_SINGLEPLAYER;
 	s_main.singleplayer.generic.callback	= Main_MenuEvent; 
-	s_main.singleplayer.string				= "SINGLE PLAYER";
+	s_main.singleplayer.string				= "ОДИНОЧНАЯ ИГРА";
 	s_main.singleplayer.color				= color_red;
 	s_main.singleplayer.style				= style;
 
@@ -387,7 +386,7 @@ void UI_MainMenu( void ) {
 	s_main.multiplayer.generic.y			= y;
 	s_main.multiplayer.generic.id			= ID_MULTIPLAYER;
 	s_main.multiplayer.generic.callback		= Main_MenuEvent; 
-	s_main.multiplayer.string				= "MULTIPLAYER";
+	s_main.multiplayer.string				= "СЕТЕВАЯ ИГРА";
 	s_main.multiplayer.color				= color_red;
 	s_main.multiplayer.style				= style;
 
@@ -398,7 +397,7 @@ void UI_MainMenu( void ) {
 	s_main.setup.generic.y					= y;
 	s_main.setup.generic.id					= ID_SETUP;
 	s_main.setup.generic.callback			= Main_MenuEvent; 
-	s_main.setup.string						= "SETTINGS"; //"SETUP"; // Well, "Settings" is more used nowadays
+	s_main.setup.string						= "НАСТРОЙКИ";
 	s_main.setup.color						= color_red;
 	s_main.setup.style						= style;
 
@@ -409,7 +408,7 @@ void UI_MainMenu( void ) {
 	s_main.demos.generic.y					= y;
 	s_main.demos.generic.id					= ID_DEMOS;
 	s_main.demos.generic.callback			= Main_MenuEvent; 
-	s_main.demos.string						= "DEMOS";
+	s_main.demos.string						= "ДЕМО";
 	s_main.demos.color						= color_red;
 	s_main.demos.style						= style;
 
@@ -431,7 +430,7 @@ void UI_MainMenu( void ) {
 	s_main.challenges.generic.y				= y;
 	s_main.challenges.generic.id			= ID_CHALLENGES;
 	s_main.challenges.generic.callback		= Main_MenuEvent;
-	s_main.challenges.string				= "STATISTICS";
+	s_main.challenges.string				= "СТАТИСТИКА";
 	s_main.challenges.color					= color_red;
 	s_main.challenges.style					= style;
 
@@ -444,7 +443,7 @@ void UI_MainMenu( void ) {
 		s_main.teamArena.generic.y				= y;
 		s_main.teamArena.generic.id				= ID_TEAMARENA;
 		s_main.teamArena.generic.callback		= Main_MenuEvent; 
-		s_main.teamArena.string					= "MISSION PACK";
+		s_main.teamArena.string					= "АРЕНА";
 		s_main.teamArena.color					= color_red;
 		s_main.teamArena.style					= style;
 	}
@@ -456,7 +455,7 @@ void UI_MainMenu( void ) {
 	s_main.mods.generic.y				= y;
 	s_main.mods.generic.id				= ID_MODS;
 	s_main.mods.generic.callback		= Main_MenuEvent; 
-	s_main.mods.string					= "MODS";
+	s_main.mods.string					= "АРЕНА";
 	s_main.mods.color					= color_red;
 	s_main.mods.style					= style;
 
@@ -467,7 +466,7 @@ void UI_MainMenu( void ) {
 	s_main.exit.generic.y					= y;
 	s_main.exit.generic.id					= ID_EXIT;
 	s_main.exit.generic.callback			= Main_MenuEvent; 
-	s_main.exit.string						= "EXIT";
+	s_main.exit.string						= "ВЫХОД";
 	s_main.exit.color						= color_red;
 	s_main.exit.style						= style;
 
@@ -475,7 +474,7 @@ void UI_MainMenu( void ) {
 	s_main.aimingmode.generic.flags		= QMF_SMALLFONT;
 	s_main.aimingmode.generic.x			= 220;
 	s_main.aimingmode.generic.y			= 15;
-	s_main.aimingmode.generic.name		= "touchscreen controls:";
+	s_main.aimingmode.generic.name		= "сенсорное управление:";
 	s_main.aimingmode.generic.id		= ID_AIMING_MODE;
 	s_main.aimingmode.generic.callback	= Main_MenuEvent;
 	s_main.aimingmode.curvalue			= UI_ClampCvar( TOUCHSCREEN_FIRE_BUTTON, TOUCHSCREEN_AUTOSHOOT, trap_Cvar_VariableValue( "cg_touchscreenControls" ) );
@@ -485,7 +484,7 @@ void UI_MainMenu( void ) {
 	s_main.firstperson.generic.flags	= QMF_SMALLFONT;
 	s_main.firstperson.generic.x		= SCREEN_WIDTH - 60;
 	s_main.firstperson.generic.y		= 15; // + SMALLCHAR_HEIGHT + 2;
-	s_main.firstperson.generic.name		= "first-person view:";
+	s_main.firstperson.generic.name		= "вид от первого лица:";
 	s_main.firstperson.generic.id		= ID_THIRD_PERSON;
 	s_main.firstperson.generic.callback	= Main_MenuEvent;
 	s_main.firstperson.curvalue			= !trap_Cvar_VariableValue( "cg_thirdPersonConfigOptionInSettings" );
@@ -494,13 +493,13 @@ void UI_MainMenu( void ) {
 	s_main.gyroscope.generic.flags		= QMF_SMALLFONT;
 	s_main.gyroscope.generic.x			= SCREEN_WIDTH - 60;
 	s_main.gyroscope.generic.y			= 15 + SMALLCHAR_HEIGHT + 2;
-	s_main.gyroscope.generic.name		= "gyroscope:";
+	s_main.gyroscope.generic.name		= "гироскоп:";
 	s_main.gyroscope.generic.id			= ID_GYROSCOPE;
 	s_main.gyroscope.generic.callback	= Main_MenuEvent;
 	s_main.gyroscope.curvalue			= trap_Cvar_VariableValue( "in_gyroscope" );
 
 	s_main.voicechat.generic.type			= MTYPE_SPINCONTROL;
-	s_main.voicechat.generic.name			= "voice chat:";
+	s_main.voicechat.generic.name			= "голосовой чат:";
 	s_main.voicechat.generic.flags			= QMF_SMALLFONT;
 	s_main.voicechat.generic.callback		= Main_MenuEvent;
 	s_main.voicechat.generic.id				= ID_VOICECHAT;
@@ -513,7 +512,7 @@ void UI_MainMenu( void ) {
 	s_main.cardboardVR.generic.flags	= QMF_SMALLFONT;
 	s_main.cardboardVR.generic.x		= 120;
 	s_main.cardboardVR.generic.y		= 360;
-	s_main.cardboardVR.generic.name		= "     vr:";
+	s_main.cardboardVR.generic.name		= "     VR:";
 	s_main.cardboardVR.generic.id		= ID_CARDBOARDVR;
 	s_main.cardboardVR.generic.callback	= Main_MenuEvent;
 	s_main.cardboardVR.curvalue			= trap_Cvar_VariableValue( "r_cardboardStereo" );
@@ -529,6 +528,23 @@ void UI_MainMenu( void ) {
 	}
 	Menu_AddItem( &s_main.menu,	&s_main.mods );
 	Menu_AddItem( &s_main.menu,	&s_main.exit );
+	/* Make menu items comfortable to tap on phones.  The visible text stays
+	 * centered, while the hit area spans most of the screen width. */
+	{
+		menucommon_s *tapItems[] = {
+			&s_main.singleplayer.generic, &s_main.multiplayer.generic,
+			&s_main.setup.generic, &s_main.demos.generic,
+			&s_main.challenges.generic, &s_main.mods.generic, &s_main.exit.generic
+		};
+		int tapCount = sizeof(tapItems) / sizeof(tapItems[0]);
+		int tapIndex;
+		for (tapIndex = 0; tapIndex < tapCount; tapIndex++) {
+			tapItems[tapIndex]->left = 64;
+			tapItems[tapIndex]->right = 576;
+			tapItems[tapIndex]->top -= 6;
+			tapItems[tapIndex]->bottom += 6;
+		}
+	}
 	Menu_AddItem( &s_main.menu,	&s_main.aimingmode );
 	Menu_AddItem( &s_main.menu,	&s_main.firstperson );
 	Menu_AddItem( &s_main.menu,	&s_main.gyroscope );
