@@ -288,12 +288,8 @@ static void Main_MenuDraw( void ) {
 	UI_SetColor( Menu_ItemAtCursor(&s_main.menu) == &s_main.cardboardVR.generic ? color_white : text_color_normal );
 	UI_DrawHandlePic( s_main.cardboardVR.generic.x - 70, s_main.cardboardVR.generic.y - SMALLCHAR_HEIGHT / 4 - 1, 32, 32, s_main.cardboardVRicon );
 
-		UI_DrawProportionalString( 320, 372, "", UI_CENTER|UI_SMALLFONT, color );
-		UI_DrawString( 320, 390, "Арена — модификация: Лорд Брандо", UI_CENTER|UI_SMALLFONT, color );
-		UI_DrawString( 320, 404, "Основано на OpenArena (c) 2005-2013 OpenArena Team", UI_CENTER|UI_SMALLFONT, color );
-		UI_DrawString( 320, 428, "OpenArena comes with ABSOLUTELY NO WARRANTY; this is free software", UI_CENTER|UI_SMALLFONT, color );
-		UI_DrawString( 320, 442, "and you are welcome to redistribute it under certain conditions;", UI_CENTER|UI_SMALLFONT, color );
-		UI_DrawString( 320, 456, "read COPYING for details.", UI_CENTER|UI_SMALLFONT, color );
+			UI_DrawProportionalString( 320, 372, "", UI_CENTER|UI_SMALLFONT, color );
+			UI_DrawString( 320, 390, "Арена — Лорд Брандо", UI_CENTER|UI_SMALLFONT, color );
                 
                 //Draw version.
                 UI_DrawString( 640-40, 480-14, "^7OAX", UI_SMALLFONT, color );
