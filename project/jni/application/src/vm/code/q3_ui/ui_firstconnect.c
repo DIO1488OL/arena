@@ -173,7 +173,7 @@ FirstConnect_StatusBar_Name
 =================
 */
 static void FirstConnect_StatusBar_Name( void* ptr ) {
-		UI_DrawString( 320, 440, "Your nickname", UI_CENTER|UI_SMALLFONT, colorWhite );
+		UI_DrawString( 320, 440, "Ваш ник", UI_CENTER|UI_SMALLFONT, colorWhite );
 }
 
 /*
@@ -182,7 +182,7 @@ FirstConnect_StatusBar_Rate
 =================
 */
 static void FirstConnect_StatusBar_Rate( void* ptr ) {
-		UI_DrawString( 320, 440, "Your connection speed", UI_CENTER|UI_SMALLFONT, colorWhite );
+		UI_DrawString( 320, 440, "Скорость соединения", UI_CENTER|UI_SMALLFONT, colorWhite );
 }
 
 /*
@@ -191,7 +191,7 @@ FirstConnect_StatusBar_Delag
 =================
 */
 static void FirstConnect_StatusBar_Delag( void* ptr ) {
-		UI_DrawString( 320, 440, "Reliable Instanthit weapons", UI_CENTER|UI_SMALLFONT, colorWhite );
+		UI_DrawString( 320, 440, "Мгновенное попадание", UI_CENTER|UI_SMALLFONT, colorWhite );
 }
 
 /*
@@ -200,11 +200,11 @@ FirstConnect_StatusBar_Download
 =================
 */
 static void FirstConnect_StatusBar_Download( void* ptr ) {
-		UI_DrawString( 320, 440, "Auto download missing maps and mods", UI_CENTER|UI_SMALLFONT, colorWhite );
+		UI_DrawString( 320, 440, "Автозагрузка карт и модов", UI_CENTER|UI_SMALLFONT, colorWhite );
 }
 
 static void FirstConnect_StatusBar_VoiceChat( void* ptr ) {
-		UI_DrawString( 320, 440, "Speak to other players over network", UI_CENTER|UI_SMALLFONT, colorWhite );
+		UI_DrawString( 320, 440, "Общение с игроками по сети", UI_CENTER|UI_SMALLFONT, colorWhite );
 }
 /*
 =================
@@ -326,7 +326,7 @@ void FirstConnect_MenuInit( void )
 	s_firstconnect.banner.generic.type	 = MTYPE_BTEXT;
 	s_firstconnect.banner.generic.x     = 320;
 	s_firstconnect.banner.generic.y     = 16;
-	s_firstconnect.banner.string		 = "FIRST CONNECT";
+	s_firstconnect.banner.string		 = "ПЕРВЫЙ ЗАПУСК";
 	s_firstconnect.banner.color  		 = color_white;
 	s_firstconnect.banner.style  		 = UI_CENTER;
 

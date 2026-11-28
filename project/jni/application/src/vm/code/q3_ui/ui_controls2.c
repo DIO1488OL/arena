@@ -328,7 +328,7 @@ static bind_t g_bindings[] =
 	{"+button2",		"use item",		ID_USEITEM,		ANIM_IDLE,		K_ENTER,		-1,		-1, -1},
 	{"+speed", 		"run / walk",		ID_SPEED,		ANIM_RUN,		K_SHIFT,		-1,		-1,	-1},
 	{"+forward", 		"walk forward",		ID_FORWARD,		ANIM_WALK,		K_UPARROW,		-1,		-1, -1},
-	{"+back", 		"backpedal",		ID_BACKPEDAL,	ANIM_BACK,		K_DOWNARROW,	-1,		-1, -1},
+	{"+back", 		"назад",		ID_BACKPEDAL,	ANIM_BACK,		K_DOWNARROW,	-1,		-1, -1},
 	{"+moveleft", 		"step left",		ID_MOVELEFT,	ANIM_STEPLEFT,	',',			-1,		-1, -1},
 	{"+moveright", 		"step right",		ID_MOVERIGHT,	ANIM_STEPRIGHT,	'.',			-1,		-1, -1},
 	{"+moveup",		"up / jump",		ID_MOVEUP,		ANIM_JUMP,		K_SPACE,		-1,		-1, -1},
@@ -342,22 +342,22 @@ static bind_t g_bindings[] =
 	{"+centerview",		"quick rotate",		ID_CENTERVIEW,	ANIM_IDLE,		K_END,			-1,		-1, -1},
 	{"+zoom", 		"zoom view",		ID_ZOOMVIEW,	ANIM_IDLE,	-1,	-1,	-1, -1},
 	{"+zoomtoggle", 	"sniper scope",	ID_ZOOMVIEWBIG,	ANIM_IDLE,	-1,	-1,	-1, -1},
-	{"weapon 1",		"gauntlet",		ID_WEAPON1,	ANIM_WEAPON1,	'1',	-1,	-1, -1},
-	{"weapon 2",		"machinegun",		ID_WEAPON2,	ANIM_WEAPON2,	'2',	-1,	-1, -1},
-	{"weapon 3",		"shotgun",		ID_WEAPON3,	ANIM_WEAPON3,	'3',	-1,	-1, -1},
-	{"weapon 4",		"grenade launcher",	ID_WEAPON4,	ANIM_WEAPON4,	'4',	-1,	-1, -1},
-	{"weapon 5",		"rocket launcher",	ID_WEAPON5,	ANIM_WEAPON5,	'5',	-1,	-1, -1},
-	{"weapon 6",		"lightning",		ID_WEAPON6,	ANIM_WEAPON6,	'6',	-1,	-1, -1},
-	{"weapon 7",		"railgun",		ID_WEAPON7,	ANIM_WEAPON7,	'7',	-1,	-1, -1},
-	{"weapon 8",		"plasma gun",		ID_WEAPON8,	ANIM_WEAPON8,	'8',	-1,	-1, -1},
+	{"weapon 1",		"перчатка",		ID_WEAPON1,	ANIM_WEAPON1,	'1',	-1,	-1, -1},
+	{"weapon 2",		"пулемёт",		ID_WEAPON2,	ANIM_WEAPON2,	'2',	-1,	-1, -1},
+	{"weapon 3",		"дробовик",		ID_WEAPON3,	ANIM_WEAPON3,	'3',	-1,	-1, -1},
+	{"weapon 4",		"гранатомёт",	ID_WEAPON4,	ANIM_WEAPON4,	'4',	-1,	-1, -1},
+	{"weapon 5",		"ракетница",	ID_WEAPON5,	ANIM_WEAPON5,	'5',	-1,	-1, -1},
+	{"weapon 6",		"молния",		ID_WEAPON6,	ANIM_WEAPON6,	'6',	-1,	-1, -1},
+	{"weapon 7",		"рельсотрон",		ID_WEAPON7,	ANIM_WEAPON7,	'7',	-1,	-1, -1},
+	{"weapon 8",		"плазменная пушка",		ID_WEAPON8,	ANIM_WEAPON8,	'8',	-1,	-1, -1},
 	{"weapon 9",		"BFG",			ID_WEAPON9,	ANIM_WEAPON9,	'9',	-1,	-1, -1},
-        {"weapon 10",		"grapple",		ID_WEAPON10,	ANIM_WEAPON10,	-1,	-1,	-1, -1},
-        {"weapon 11",		"nailgun",		ID_WEAPON11,	ANIM_WEAPON11,	-1,	-1,	-1, -1},
-        {"weapon 12",		"mine launcher",	ID_WEAPON12,	ANIM_WEAPON12,	-1,	-1,	-1, -1},
-        {"weapon 13",		"chaingun",		ID_WEAPON13,	ANIM_WEAPON13,	-1,	-1,	-1, -1},
+        {"weapon 10",		"крюк",		ID_WEAPON10,	ANIM_WEAPON10,	-1,	-1,	-1, -1},
+        {"weapon 11",		"гвоздомёт",		ID_WEAPON11,	ANIM_WEAPON11,	-1,	-1,	-1, -1},
+        {"weapon 12",		"мины",	ID_WEAPON12,	ANIM_WEAPON12,	-1,	-1,	-1, -1},
+        {"weapon 13",		"пулемёт Гатлинга",		ID_WEAPON13,	ANIM_WEAPON13,	-1,	-1,	-1, -1},
 	{"+attack", 		"attack",		ID_ATTACK,	ANIM_ATTACK,	K_CTRL,			-1,		-1, -1},
 	{"weapprev",		"prev weapon",		ID_WEAPPREV,	ANIM_IDLE,		'[',			-1,		-1, -1},
-	{"weapnext", 		"next weapon",		ID_WEAPNEXT,	ANIM_IDLE,		']',			-1,		-1, -1},
+	{"weapnext", 		"следующее оружие",		ID_WEAPNEXT,	ANIM_IDLE,		']',			-1,		-1, -1},
 	{"+button3", 		"gesture",			ID_GESTURE,		ANIM_GESTURE,	K_MOUSE3,		-1,		-1, -1},
 	{"messagemode", 	"chat",				ID_CHAT,		ANIM_CHAT,		't',			-1,		-1, -1},
 	{"messagemode2", 	"chat - team",		ID_CHAT2,		ANIM_CHAT,		-1,				-1,		-1, -1},
@@ -390,7 +390,7 @@ static configcvar_t g_configcvars[] =
 	{"in_swipeFreeCrosshairOffset",	1,		1},
 	{"in_swipeFreeStickyEdges",		1,		1},
 	{"cg_fov",			90,					90},
-	{"cg_railgunAutoZoom",	1,					1},
+	{"cg_рельсотронAutoZoom",	1,					1},
         {"cg_voipTeamOnly",	0,					0},
 	{"r_cardboardStereo",	0,					0},
 	{"r_stereoSeparation2", 10,					10},
@@ -867,12 +867,12 @@ static void Controls_DrawKeyBinding( void *self )
 		if (s_controls.waitingforkey)
 		{
 			UI_DrawChar( x, y, '=', UI_CENTER|UI_BLINK|UI_SMALLFONT, text_color_highlight);
-			UI_DrawString(SCREEN_WIDTH * 0.50, SCREEN_HEIGHT * 0.89, "Waiting for new key ... ESCAPE to cancel", UI_SMALLFONT|UI_CENTER|UI_PULSE, colorWhite );
+			UI_DrawString(SCREEN_WIDTH * 0.50, SCREEN_HEIGHT * 0.89, "Ожидание клавиши... ESC — отмена", UI_SMALLFONT|UI_CENTER|UI_PULSE, colorWhite );
 		}
 		else
 		{
 			UI_DrawChar( x, y, 13, UI_CENTER|UI_BLINK|UI_SMALLFONT, text_color_highlight);
-			UI_DrawString(SCREEN_WIDTH * 0.50, SCREEN_HEIGHT * 0.89, "ENTER or CLICK to change, BACKSPACE to clear", UI_SMALLFONT|UI_CENTER, colorWhite );
+			UI_DrawString(SCREEN_WIDTH * 0.50, SCREEN_HEIGHT * 0.89, "ВВОД или нажатие — изменить, BACKSPACE — очистить", UI_SMALLFONT|UI_CENTER, colorWhite );
 		}
 	}
 	else
@@ -897,7 +897,7 @@ Controls_StatusBar
 */
 static void Controls_StatusBar( void *self )
 {
-	UI_DrawString(SCREEN_WIDTH * 0.50, SCREEN_HEIGHT * 0.89, "Use Arrow Keys or CLICK to change", UI_SMALLFONT|UI_CENTER, colorWhite );
+	UI_DrawString(SCREEN_WIDTH * 0.50, SCREEN_HEIGHT * 0.89, "Стрелки или нажатие — изменить", UI_SMALLFONT|UI_CENTER, colorWhite );
 }
 
 
@@ -995,7 +995,7 @@ static void Controls_GetConfig( void )
 	s_controls.thirdpersonrange.curvalue  = UI_ClampCvar( 40, 300, Controls_GetCvarValue( "cg_thirdPersonRange" ) );
 	s_controls.camerasideshift.curvalue  = UI_ClampCvar( -100, 100, Controls_GetCvarValue( "cg_cameraSideShift" ) );
 	s_controls.widefov.curvalue      = (Controls_GetCvarValue( "cg_fov" ) <= 90 ? 0 : 1);
-	s_controls.railautozoom.curvalue = UI_ClampCvar( 0, 1, Controls_GetCvarValue( "cg_railgunAutoZoom" ) );
+	s_controls.railautozoom.curvalue = UI_ClampCvar( 0, 1, Controls_GetCvarValue( "cg_рельсотронAutoZoom" ) );
         s_controls.voip_teamonly.curvalue= UI_ClampCvar( 0, 1, Controls_GetCvarValue( "cg_voipTeamOnly" ) );
 	s_controls.cardboardStereo.curvalue = UI_ClampCvar( 0, 1, Controls_GetCvarValue( "r_cardboardStereo" ) );
 	s_controls.stereoSeparation.curvalue = UI_ClampCvar( -16, 64, Controls_GetCvarValue( "r_stereoSeparation2" ) );
@@ -1057,7 +1057,7 @@ static void Controls_SetConfig( void )
 	trap_Cvar_SetValue( "cg_cameraSideShift", s_controls.camerasideshift.curvalue );
 
 	trap_Cvar_SetValue( "cg_fov", (s_controls.widefov.curvalue == 0 ? 90 : 140) );
-	trap_Cvar_SetValue( "cg_railgunAutoZoom", s_controls.railautozoom.curvalue );
+	trap_Cvar_SetValue( "cg_рельсотронAutoZoom", s_controls.railautozoom.curvalue );
         trap_Cvar_SetValue( "cg_voipTeamOnly", s_controls.voip_teamonly.curvalue);
 	trap_Cvar_SetValue( "r_cardboardStereo", s_controls.cardboardStereo.curvalue );
 	trap_Cvar_SetValue( "r_stereoSeparation2", s_controls.stereoSeparation.curvalue );
@@ -1106,7 +1106,7 @@ static void Controls_SetDefaults( void )
 	s_controls.thirdpersonrange.curvalue  = Controls_GetCvarDefault( "cg_thirdPersonRange" );
 	s_controls.camerasideshift.curvalue  = Controls_GetCvarDefault( "cg_cameraSideShift" );
 	s_controls.widefov.curvalue      = (Controls_GetCvarDefault( "cg_fov" ) <= 90 ? 0 : 1);
-	s_controls.railautozoom.curvalue = Controls_GetCvarDefault( "cg_railgunAutoZoom" );
+	s_controls.railautozoom.curvalue = Controls_GetCvarDefault( "cg_рельсотронAutoZoom" );
 	s_controls.aimingmode.curvalue     = Controls_GetCvarDefault( "cg_touchscreenControls" );
         s_controls.voip_teamonly.curvalue= Controls_GetCvarDefault( "cg_voipTeamOnly");
 	s_controls.cardboardStereo.curvalue = Controls_GetCvarDefault( "r_cardboardStereo" );
@@ -1260,8 +1260,8 @@ Controls_ResetDefaults_Draw
 =================
 */
 static void Controls_ResetDefaults_Draw( void ) {
-	UI_DrawProportionalString( SCREEN_WIDTH/2, 356 + PROP_HEIGHT * 0, "WARNING: This will reset all", UI_CENTER|UI_SMALLFONT, color_yellow );
-	UI_DrawProportionalString( SCREEN_WIDTH/2, 356 + PROP_HEIGHT * 1, "controls to their default values.", UI_CENTER|UI_SMALLFONT, color_yellow );
+	UI_DrawProportionalString( SCREEN_WIDTH/2, 356 + PROP_HEIGHT * 0, "ВНИМАНИЕ: это сбросит все", UI_CENTER|UI_SMALLFONT, color_yellow );
+	UI_DrawProportionalString( SCREEN_WIDTH/2, 356 + PROP_HEIGHT * 1, "настройки управления по умолчанию.", UI_CENTER|UI_SMALLFONT, color_yellow );
 }
 
 /*
@@ -1455,7 +1455,7 @@ static void Controls_MenuInit( void )
 	s_controls.banner.generic.flags	= QMF_CENTER_JUSTIFY;
 	s_controls.banner.generic.x		= 320;
 	s_controls.banner.generic.y		= 16;
-	s_controls.banner.string		= "CONTROLS";
+	s_controls.banner.string		= "УПРАВЛЕНИЕ";
 	s_controls.banner.color			= color_white;
 	s_controls.banner.style			= UI_CENTER;
 
@@ -1963,7 +1963,7 @@ static void Controls_MenuInit( void )
 	s_controls.railautozoom.generic.type      = MTYPE_RADIOBUTTON;
 	s_controls.railautozoom.generic.flags	   = QMF_SMALLFONT;
 	s_controls.railautozoom.generic.x	       = SCREEN_WIDTH/2;
-	s_controls.railautozoom.generic.name	   = "railgun autozoom";
+	s_controls.railautozoom.generic.name	   = "рельсотрон autozoom";
 	s_controls.railautozoom.generic.id        = ID_RAILAUTOZOOM;
 	s_controls.railautozoom.generic.callback  = Controls_MenuEvent;
 	s_controls.railautozoom.generic.statusbar = Controls_StatusBar;

@@ -93,9 +93,9 @@ static void DriverInfo_MenuDraw( void )
 
 	Menu_Draw( &s_driverinfo.menu );
 
-	UI_DrawString( 320, 80, "VENDOR", UI_CENTER|UI_SMALLFONT, color_red );
-	UI_DrawString( 320, 152, "PIXELFORMAT", UI_CENTER|UI_SMALLFONT, color_red );
-	UI_DrawString( 320, 192, "EXTENSIONS", UI_CENTER|UI_SMALLFONT, color_red );
+	UI_DrawString( 320, 80, "ПРОИЗВОДИТЕЛЬ", UI_CENTER|UI_SMALLFONT, color_red );
+	UI_DrawString( 320, 152, "ФОРМАТ ПИКСЕЛЕЙ", UI_CENTER|UI_SMALLFONT, color_red );
+	UI_DrawString( 320, 192, "РАСШИРЕНИЯ", UI_CENTER|UI_SMALLFONT, color_red );
 
 	UI_DrawString( 320, 80+16, uis.glconfig.vendor_string, UI_CENTER|UI_SMALLFONT, text_color_normal );
 	UI_DrawString( 320, 96+16, uis.glconfig.version_string, UI_CENTER|UI_SMALLFONT, text_color_normal );
@@ -244,9 +244,9 @@ GRAPHICS OPTIONS MENU
 #define ID_MODE			104
 #define ID_DRIVERINFO	105
 #define ID_GRAPHICS		106
-#define ID_DISPLAY		107
-#define ID_SOUND		108
-#define ID_NETWORK		109
+#define ID_ЭКРАН		107
+#define ID_ЗВУК		108
+#define ID_СЕТЬ		109
 #define ID_RATIO                110
 
 typedef struct {
@@ -799,17 +799,17 @@ static void GraphicsOptions_Event( void* ptr, int event ) {
 	case ID_GRAPHICS:
 		break;
 
-	case ID_DISPLAY:
+	case ID_ЭКРАН:
 		UI_PopMenu();
 		UI_DisplayOptionsMenu();
 		break;
 
-	case ID_SOUND:
+	case ID_ЗВУК:
 		UI_PopMenu();
 		UI_SoundOptionsMenu();
 		break;
 
-	case ID_NETWORK:
+	case ID_СЕТЬ:
 		UI_PopMenu();
 		UI_NetworkOptionsMenu();
 		break;
@@ -1029,7 +1029,7 @@ void GraphicsOptions_MenuInit( void )
 	s_graphicsoptions.banner.generic.type  = MTYPE_BTEXT;
 	s_graphicsoptions.banner.generic.x	   = 320;
 	s_graphicsoptions.banner.generic.y	   = 16;
-	s_graphicsoptions.banner.string  	   = "SYSTEM SETUP";
+	s_graphicsoptions.banner.string  	   = "СИСТЕМНЫЕ НАСТРОЙКИ";
 	s_graphicsoptions.banner.color         = color_white;
 	s_graphicsoptions.banner.style         = UI_CENTER;
 
@@ -1061,31 +1061,31 @@ void GraphicsOptions_MenuInit( void )
 
 	s_graphicsoptions.display.generic.type		= MTYPE_PTEXT;
 	s_graphicsoptions.display.generic.flags		= QMF_RIGHT_JUSTIFY|QMF_PULSEIFFOCUS;
-	s_graphicsoptions.display.generic.id		= ID_DISPLAY;
+	s_graphicsoptions.display.generic.id		= ID_ЭКРАН;
 	s_graphicsoptions.display.generic.callback	= GraphicsOptions_Event;
 	s_graphicsoptions.display.generic.x			= 216;
 	s_graphicsoptions.display.generic.y			= 240 - PROP_HEIGHT;
-	s_graphicsoptions.display.string			= "DISPLAY";
+	s_graphicsoptions.display.string			= "ЭКРАН";
 	s_graphicsoptions.display.style				= UI_RIGHT;
 	s_graphicsoptions.display.color				= color_red;
 
 	s_graphicsoptions.sound.generic.type		= MTYPE_PTEXT;
 	s_graphicsoptions.sound.generic.flags		= QMF_RIGHT_JUSTIFY|QMF_PULSEIFFOCUS;
-	s_graphicsoptions.sound.generic.id			= ID_SOUND;
+	s_graphicsoptions.sound.generic.id			= ID_ЗВУК;
 	s_graphicsoptions.sound.generic.callback	= GraphicsOptions_Event;
 	s_graphicsoptions.sound.generic.x			= 216;
 	s_graphicsoptions.sound.generic.y			= 240;
-	s_graphicsoptions.sound.string				= "SOUND";
+	s_graphicsoptions.sound.string				= "ЗВУК";
 	s_graphicsoptions.sound.style				= UI_RIGHT;
 	s_graphicsoptions.sound.color				= color_red;
 
 	s_graphicsoptions.network.generic.type		= MTYPE_PTEXT;
 	s_graphicsoptions.network.generic.flags		= QMF_RIGHT_JUSTIFY|QMF_PULSEIFFOCUS;
-	s_graphicsoptions.network.generic.id		= ID_NETWORK;
+	s_graphicsoptions.network.generic.id		= ID_СЕТЬ;
 	s_graphicsoptions.network.generic.callback	= GraphicsOptions_Event;
 	s_graphicsoptions.network.generic.x			= 216;
 	s_graphicsoptions.network.generic.y			= 240 + PROP_HEIGHT;
-	s_graphicsoptions.network.string			= "NETWORK";
+	s_graphicsoptions.network.string			= "СЕТЬ";
 	s_graphicsoptions.network.style				= UI_RIGHT;
 	s_graphicsoptions.network.color				= color_red;
 

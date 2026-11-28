@@ -36,9 +36,9 @@ SYSTEM CONFIGURATION MENU
 #define ART_BACK1			"menu/art_blueish/back_1"
 
 #define ID_GRAPHICS			10
-#define ID_DISPLAY			11
-#define ID_SOUND			12
-#define ID_NETWORK			13
+#define ID_ЭКРАН			11
+#define ID_ЗВУК			12
+#define ID_СЕТЬ			13
 #define ID_BACK				14
 
 #define VERTICAL_SPACING	34
@@ -75,15 +75,15 @@ static void Options_Event( void* ptr, int event ) {
 		UI_GraphicsOptionsMenu();
 		break;
 
-	case ID_DISPLAY:
+	case ID_ЭКРАН:
 		UI_DisplayOptionsMenu();
 		break;
 
-	case ID_SOUND:
+	case ID_ЗВУК:
 		UI_SoundOptionsMenu();
 		break;
 
-	case ID_NETWORK:
+	case ID_СЕТЬ:
 		UI_NetworkOptionsMenu();
 		break;
 
@@ -132,7 +132,7 @@ void Options_MenuInit( void ) {
 	s_options.banner.generic.flags	= QMF_CENTER_JUSTIFY;
 	s_options.banner.generic.x		= 320;
 	s_options.banner.generic.y		= 16;
-	s_options.banner.string		    = "SYSTEM SETUP";
+	s_options.banner.string		    = "СИСТЕМНЫЕ НАСТРОЙКИ";
 	s_options.banner.color			= color_white;
 	s_options.banner.style			= UI_CENTER;
 
@@ -167,10 +167,10 @@ void Options_MenuInit( void ) {
 	s_options.display.generic.type		= MTYPE_PTEXT;
 	s_options.display.generic.flags		= QMF_CENTER_JUSTIFY|QMF_PULSEIFFOCUS;
 	s_options.display.generic.callback	= Options_Event;
-	s_options.display.generic.id		= ID_DISPLAY;
+	s_options.display.generic.id		= ID_ЭКРАН;
 	s_options.display.generic.x			= 320;
 	s_options.display.generic.y			= y;
-	s_options.display.string			= "DISPLAY";
+	s_options.display.string			= "ЭКРАН";
 	s_options.display.color				= color_red;
 	s_options.display.style				= UI_CENTER;
 
@@ -178,10 +178,10 @@ void Options_MenuInit( void ) {
 	s_options.sound.generic.type		= MTYPE_PTEXT;
 	s_options.sound.generic.flags		= QMF_CENTER_JUSTIFY|QMF_PULSEIFFOCUS;
 	s_options.sound.generic.callback	= Options_Event;
-	s_options.sound.generic.id			= ID_SOUND;
+	s_options.sound.generic.id			= ID_ЗВУК;
 	s_options.sound.generic.x			= 320;
 	s_options.sound.generic.y			= y;
-	s_options.sound.string				= "SOUND";
+	s_options.sound.string				= "ЗВУК";
 	s_options.sound.color				= color_red;
 	s_options.sound.style				= UI_CENTER;
 
@@ -189,10 +189,10 @@ void Options_MenuInit( void ) {
 	s_options.network.generic.type		= MTYPE_PTEXT;
 	s_options.network.generic.flags		= QMF_CENTER_JUSTIFY|QMF_PULSEIFFOCUS;
 	s_options.network.generic.callback	= Options_Event;
-	s_options.network.generic.id		= ID_NETWORK;
+	s_options.network.generic.id		= ID_СЕТЬ;
 	s_options.network.generic.x			= 320;
 	s_options.network.generic.y			= y;
-	s_options.network.string			= "NETWORK";
+	s_options.network.string			= "СЕТЬ";
 	s_options.network.color				= color_red;
 	s_options.network.style				= UI_CENTER;
 

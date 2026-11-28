@@ -146,7 +146,7 @@ void TeamMain_MenuInit( void ) {
 	s_teammain.joingame.generic.callback = TeamMain_MenuEvent;
 	s_teammain.joingame.generic.x        = 320;
 	s_teammain.joingame.generic.y        = y;
-	s_teammain.joingame.string           = "JOIN GAME";
+	s_teammain.joingame.string           = "ВОЙТИ В ИГРУ";
 	s_teammain.joingame.style            = UI_CENTER|UI_SMALLFONT;
 	s_teammain.joingame.color            = colorRed;
 	y += 30;
@@ -181,7 +181,7 @@ void TeamMain_MenuInit( void ) {
 	case GT_ELIMINATION:
 	case GT_CTF_ELIMINATION:
 		//s_teammain.joingame.generic.flags |= QMF_GRAYED;
-		s_teammain.joingame.string           = "AUTO JOIN GAME";
+		s_teammain.joingame.string           = "AUTO ВОЙТИ В ИГРУ";
 		break;
 	}
 

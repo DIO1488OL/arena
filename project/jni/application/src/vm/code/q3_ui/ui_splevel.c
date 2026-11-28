@@ -603,7 +603,13 @@ static void UI_SPLevelMenu_MenuDraw( void ) {
 		}
 	}
 
-	UI_DrawProportionalString( 18, 38, va( "Tier %i", selectedArenaSet + 1 ), UI_LEFT|UI_SMALLFONT, color_orange );
+	UI_DrawProportionalString( 18, 38, va( "ГЛАВА %i", selectedArenaSet + 1 ), UI_LEFT|UI_SMALLFONT, color_orange );
+	UI_DrawProportionalString( 320, 120,
+		selectedArenaSet == 0 ? "ПРОБУЖДЕНИЕ: СТАНЬ ЧЕМПИОНОМ АРЕНЫ" :
+		selectedArenaSet == 1 ? "ОХОТА: НАЙДИ ИСТОЧНИК СБОЯ" :
+		selectedArenaSet == 2 ? "ОБОРОНА: СПАСИ ПОСЛЕДНЕЕ УБЕЖИЩЕ" :
+		"ФИНАЛ: ВЕРНИ КОНТРОЛЬ НАД АРЕНОЙ",
+		UI_CENTER|UI_SMALLFONT|UI_DROPSHADOW, color_white );
 
 	for ( n = 0; n < levelMenuInfo.numMaps; n++ ) {
 		x = levelMenuInfo.item_maps[n].generic.x;
@@ -612,7 +618,7 @@ static void UI_SPLevelMenu_MenuDraw( void ) {
 	}
 
 	if ( selectedArenaSet > currentSet ) {
-		UI_DrawProportionalString( 320, 216, "ACCESS DENIED", UI_CENTER|UI_BIGFONT, color_red );
+		UI_DrawProportionalString( 320, 216, "ГЛАВА ЗАКРЫТА", UI_CENTER|UI_BIGFONT, color_red );
 		return;
 	}
 
@@ -740,7 +746,7 @@ static void UI_SPLevelMenu_Init( void ) {
 	levelMenuInfo.item_banner.generic.type			= MTYPE_BTEXT;
 	levelMenuInfo.item_banner.generic.x				= 320;
 	levelMenuInfo.item_banner.generic.y				= 16;
-	levelMenuInfo.item_banner.string				= "CHOOSE LEVEL";
+	levelMenuInfo.item_banner.string				= "ВЫБОР МИССИИ";
 	levelMenuInfo.item_banner.color					= color_red;
 	levelMenuInfo.item_banner.style					= UI_CENTER;
 

@@ -29,8 +29,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 #define LOGIN_FRAME		"menu/art_blueish/cut_frame"
 
-#define ID_NAME			100
-#define ID_NAME_BOX		101
+#define ID_ИМЯ			100
+#define ID_ИМЯ_BOX		101
 #define ID_PASSWORD		102
 #define ID_PASSWORD_BOX	103
 #define ID_LOGIN		104
@@ -118,10 +118,10 @@ void Login_MenuInit( void ) {
 
 	s_login.name.generic.type			= MTYPE_PTEXT;
 	s_login.name.generic.flags			= QMF_RIGHT_JUSTIFY|QMF_INACTIVE;
-	s_login.name.generic.id				= ID_NAME;
+	s_login.name.generic.id				= ID_ИМЯ;
 	s_login.name.generic.x				= 310;
 	s_login.name.generic.y				= y;
-	s_login.name.string					= "NAME";
+	s_login.name.string					= "ИМЯ";
 	s_login.name.style					= UI_RIGHT|UI_SMALLFONT;
 	s_login.name.color					= s_login_color_prompt;
 

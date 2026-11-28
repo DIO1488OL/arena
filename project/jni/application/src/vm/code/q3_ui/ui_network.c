@@ -23,7 +23,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 /*
 =======================================================================
 
-NETWORK OPTIONS MENU
+СЕТЬ OPTIONS MENU
 
 =======================================================================
 */
@@ -37,9 +37,9 @@ NETWORK OPTIONS MENU
 #define ART_BACK1			"menu/art_blueish/back_1"
 
 #define ID_GRAPHICS			10
-#define ID_DISPLAY			11
-#define ID_SOUND			12
-#define ID_NETWORK			13
+#define ID_ЭКРАН			11
+#define ID_ЗВУК			12
+#define ID_СЕТЬ			13
 #define ID_RATE				14
 #define ID_ALLOWDOWNLOAD	15
 #define ID_LAGOMETER		16
@@ -99,17 +99,17 @@ static void UI_NetworkOptionsMenu_Event( void* ptr, int event ) {
 		UI_GraphicsOptionsMenu();
 		break;
 
-	case ID_DISPLAY:
+	case ID_ЭКРАН:
 		UI_PopMenu();
 		UI_DisplayOptionsMenu();
 		break;
 
-	case ID_SOUND:
+	case ID_ЗВУК:
 		UI_PopMenu();
 		UI_SoundOptionsMenu();
 		break;
 
-	case ID_NETWORK:
+	case ID_СЕТЬ:
 		break;
 
 	case ID_RATE:
@@ -169,7 +169,7 @@ static void UI_NetworkOptionsMenu_Init( void ) {
 	networkOptionsInfo.banner.generic.flags		= QMF_CENTER_JUSTIFY;
 	networkOptionsInfo.banner.generic.x			= 320;
 	networkOptionsInfo.banner.generic.y			= 16;
-	networkOptionsInfo.banner.string			= "SYSTEM SETUP";
+	networkOptionsInfo.banner.string			= "СИСТЕМНЫЕ НАСТРОЙКИ";
 	networkOptionsInfo.banner.color				= color_white;
 	networkOptionsInfo.banner.style				= UI_CENTER;
 
@@ -201,31 +201,31 @@ static void UI_NetworkOptionsMenu_Init( void ) {
 
 	networkOptionsInfo.display.generic.type			= MTYPE_PTEXT;
 	networkOptionsInfo.display.generic.flags		= QMF_RIGHT_JUSTIFY|QMF_PULSEIFFOCUS;
-	networkOptionsInfo.display.generic.id			= ID_DISPLAY;
+	networkOptionsInfo.display.generic.id			= ID_ЭКРАН;
 	networkOptionsInfo.display.generic.callback		= UI_NetworkOptionsMenu_Event;
 	networkOptionsInfo.display.generic.x			= 216;
 	networkOptionsInfo.display.generic.y			= 240 - PROP_HEIGHT;
-	networkOptionsInfo.display.string				= "DISPLAY";
+	networkOptionsInfo.display.string				= "ЭКРАН";
 	networkOptionsInfo.display.style				= UI_RIGHT;
 	networkOptionsInfo.display.color				= color_red;
 
 	networkOptionsInfo.sound.generic.type			= MTYPE_PTEXT;
 	networkOptionsInfo.sound.generic.flags			= QMF_RIGHT_JUSTIFY|QMF_PULSEIFFOCUS;
-	networkOptionsInfo.sound.generic.id				= ID_SOUND;
+	networkOptionsInfo.sound.generic.id				= ID_ЗВУК;
 	networkOptionsInfo.sound.generic.callback		= UI_NetworkOptionsMenu_Event;
 	networkOptionsInfo.sound.generic.x				= 216;
 	networkOptionsInfo.sound.generic.y				= 240;
-	networkOptionsInfo.sound.string					= "SOUND";
+	networkOptionsInfo.sound.string					= "ЗВУК";
 	networkOptionsInfo.sound.style					= UI_RIGHT;
 	networkOptionsInfo.sound.color					= color_red;
 
 	networkOptionsInfo.network.generic.type			= MTYPE_PTEXT;
 	networkOptionsInfo.network.generic.flags		= QMF_RIGHT_JUSTIFY;
-	networkOptionsInfo.network.generic.id			= ID_NETWORK;
+	networkOptionsInfo.network.generic.id			= ID_СЕТЬ;
 	networkOptionsInfo.network.generic.callback		= UI_NetworkOptionsMenu_Event;
 	networkOptionsInfo.network.generic.x			= 216;
 	networkOptionsInfo.network.generic.y			= 240 + PROP_HEIGHT;
-	networkOptionsInfo.network.string				= "NETWORK";
+	networkOptionsInfo.network.string				= "СЕТЬ";
 	networkOptionsInfo.network.style				= UI_RIGHT;
 	networkOptionsInfo.network.color				= color_red;
 

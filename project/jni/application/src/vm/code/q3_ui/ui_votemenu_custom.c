@@ -143,7 +143,7 @@ UI_VoteMenu_Custom_Draw
 =================
 */
 static void UI_VoteMenu_Custom_Draw( void ) {
-	UI_DrawBannerString( 320, 16, "CALL VOTE CUSTOM", UI_CENTER, color_white );
+	UI_DrawBannerString( 320, 16, "ПРЕДЛОЖИТЬ ВАРИАНТ", UI_CENTER, color_white );
 	UI_DrawNamedPic( 320-233, 240-166, 466, 332, ART_BACKGROUND );
 
 	// standard menu drawing
@@ -173,7 +173,7 @@ void UI_VoteCustomMenuInternal( void )
     s_votemenu_custom.banner.generic.type  = MTYPE_BTEXT;
     s_votemenu_custom.banner.generic.x	  = 320;
     s_votemenu_custom.banner.generic.y	  = 16;
-    s_votemenu_custom.banner.string		  = "CALL VOTE CUSTOM";
+    s_votemenu_custom.banner.string		  = "ПРЕДЛОЖИТЬ ВАРИАНТ";
     s_votemenu_custom.banner.color	      = color_white;
     s_votemenu_custom.banner.style	      = UI_CENTER;
 

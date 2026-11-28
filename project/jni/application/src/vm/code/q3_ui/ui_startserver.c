@@ -532,7 +532,7 @@ static void StartServer_MenuInit( void ) {
 	s_startserver.banner.generic.type  = MTYPE_BTEXT;
 	s_startserver.banner.generic.x	   = 320;
 	s_startserver.banner.generic.y	   = 16;
-	s_startserver.banner.string        = "GAME SERVER";
+	s_startserver.banner.string        = "ИГРОВОЙ СЕРВЕР";
 	s_startserver.banner.color         = color_white;
 	s_startserver.banner.style         = UI_CENTER;
 
@@ -1237,7 +1237,7 @@ ServerOptions_StatusBar
 =================
 */
 static void ServerOptions_StatusBar( void* ptr ) {
-		UI_DrawString( 320, 440, "0 = NO LIMIT", UI_CENTER|UI_SMALLFONT, colorWhite );
+		UI_DrawString( 320, 440, "0 = БЕЗ ЛИМИТА", UI_CENTER|UI_SMALLFONT, colorWhite );
 }
 
 /*
@@ -1246,7 +1246,7 @@ ServerOptions_StatusBar_Instantgib
 =================
 */
 static void ServerOptions_StatusBar_Instantgib( void* ptr ) {
-		UI_DrawString( 320, 440, "Only railgun and instant kill", UI_CENTER|UI_SMALLFONT, colorWhite );
+		UI_DrawString( 320, 440, "Только рельсотрон и мгновенное убийство", UI_CENTER|UI_SMALLFONT, colorWhite );
 }
 
 /*
@@ -1255,7 +1255,7 @@ ServerOptions_StatusBar_Allrockets
 =================
 */
 static void ServerOptions_StatusBar_Allrockets( void* ptr ) {
-		UI_DrawString( 320, 440, "Only Rocket launcher with Inf. ammo", UI_CENTER|UI_SMALLFONT, colorWhite );
+		UI_DrawString( 320, 440, "Только ракетница с бесконечными боеприпасами", UI_CENTER|UI_SMALLFONT, colorWhite );
 }
 
 /*
@@ -1264,7 +1264,7 @@ ServerOptions_StatusBar_Pure
 =================
 */
 static void ServerOptions_StatusBar_Pure( void* ptr ) {
-		UI_DrawString( 320, 440, "Require identical pk3 files", UI_CENTER|UI_SMALLFONT, colorWhite );
+		UI_DrawString( 320, 440, "Требуются одинаковые файлы PK3", UI_CENTER|UI_SMALLFONT, colorWhite );
 }
 
 /*
@@ -1284,20 +1284,20 @@ ServerOptions_StatusBar_Pmove
 static void ServerOptions_StatusBar_Pmove( void* ptr ) {
     switch( ((menulist_s*)ptr)->curvalue ) {
         case 0:
-            UI_DrawString( 320, 440, "Physics depends on players framerates", UI_CENTER|UI_SMALLFONT, colorWhite );
-            UI_DrawString( 320, 460, "Not all players are equal", UI_CENTER|UI_SMALLFONT, colorWhite );
+            UI_DrawString( 320, 440, "Физика зависит от частоты кадров игроков", UI_CENTER|UI_SMALLFONT, colorWhite );
+            UI_DrawString( 320, 460, "Игроки могут двигаться по-разному", UI_CENTER|UI_SMALLFONT, colorWhite );
             break;
         case 1:
         case 2:
-            UI_DrawString( 320, 440, "Physics are calculated at fixed intervals", UI_CENTER|UI_SMALLFONT, colorWhite );
-            UI_DrawString( 320, 460, "All players are equal", UI_CENTER|UI_SMALLFONT, colorWhite );
+            UI_DrawString( 320, 440, "Физика рассчитывается через равные интервалы", UI_CENTER|UI_SMALLFONT, colorWhite );
+            UI_DrawString( 320, 460, "Все игроки равны", UI_CENTER|UI_SMALLFONT, colorWhite );
             break;
         case 3:
-            UI_DrawString( 320, 440, "Physics are calculated exactly", UI_CENTER|UI_SMALLFONT, colorWhite );
-            UI_DrawString( 320, 460, "All players are equal", UI_CENTER|UI_SMALLFONT, colorWhite );
+            UI_DrawString( 320, 440, "Физика рассчитывается точно", UI_CENTER|UI_SMALLFONT, colorWhite );
+            UI_DrawString( 320, 460, "Все игроки равны", UI_CENTER|UI_SMALLFONT, colorWhite );
             break;
 	default:
-            UI_DrawString( 320, 440, "Framerate dependent or not", UI_CENTER|UI_SMALLFONT, colorWhite );
+            UI_DrawString( 320, 440, "Физика не зависит от частоты кадров", UI_CENTER|UI_SMALLFONT, colorWhite );
             break;
     }
             
@@ -1632,7 +1632,7 @@ static void ServerOptions_MenuInit( qboolean multiplayer ) {
 	s_serveroptions.banner.generic.type			= MTYPE_BTEXT;
 	s_serveroptions.banner.generic.x			= 320;
 	s_serveroptions.banner.generic.y			= 16;
-	s_serveroptions.banner.string  				= "GAME SERVER";
+	s_serveroptions.banner.string  				= "ИГРОВОЙ СЕРВЕР";
 	s_serveroptions.banner.color  				= color_white;
 	s_serveroptions.banner.style  				= UI_CENTER;
 

@@ -23,7 +23,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 /*
 =======================================================================
 
-DISPLAY OPTIONS MENU
+ЭКРАН OPTIONS MENU
 
 =======================================================================
 */
@@ -37,9 +37,9 @@ DISPLAY OPTIONS MENU
 #define ART_BACK1			"menu/art_blueish/back_1"
 
 #define ID_GRAPHICS			10
-#define ID_DISPLAY			11
-#define ID_SOUND			12
-#define ID_NETWORK			13
+#define ID_ЭКРАН			11
+#define ID_ЗВУК			12
+#define ID_СЕТЬ			13
 #define ID_BRIGHTNESS		14
 #define ID_SCREENSIZE		15
 #define ID_BACK				16
@@ -82,15 +82,15 @@ static void UI_DisplayOptionsMenu_Event( void* ptr, int event ) {
 		UI_GraphicsOptionsMenu();
 		break;
 
-	case ID_DISPLAY:
+	case ID_ЭКРАН:
 		break;
 
-	case ID_SOUND:
+	case ID_ЗВУК:
 		UI_PopMenu();
 		UI_SoundOptionsMenu();
 		break;
 
-	case ID_NETWORK:
+	case ID_СЕТЬ:
 		UI_PopMenu();
 		UI_NetworkOptionsMenu();
 		break;
@@ -128,7 +128,7 @@ static void UI_DisplayOptionsMenu_Init( void ) {
 	displayOptionsInfo.banner.generic.flags		= QMF_CENTER_JUSTIFY;
 	displayOptionsInfo.banner.generic.x			= 320;
 	displayOptionsInfo.banner.generic.y			= 16;
-	displayOptionsInfo.banner.string			= "SYSTEM SETUP";
+	displayOptionsInfo.banner.string			= "СИСТЕМНЫЕ НАСТРОЙКИ";
 	displayOptionsInfo.banner.color				= color_white;
 	displayOptionsInfo.banner.style				= UI_CENTER;
 
@@ -160,31 +160,31 @@ static void UI_DisplayOptionsMenu_Init( void ) {
 
 	displayOptionsInfo.display.generic.type			= MTYPE_PTEXT;
 	displayOptionsInfo.display.generic.flags		= QMF_RIGHT_JUSTIFY;
-	displayOptionsInfo.display.generic.id			= ID_DISPLAY;
+	displayOptionsInfo.display.generic.id			= ID_ЭКРАН;
 	displayOptionsInfo.display.generic.callback		= UI_DisplayOptionsMenu_Event;
 	displayOptionsInfo.display.generic.x			= 216;
 	displayOptionsInfo.display.generic.y			= 240 - PROP_HEIGHT;
-	displayOptionsInfo.display.string				= "DISPLAY";
+	displayOptionsInfo.display.string				= "ЭКРАН";
 	displayOptionsInfo.display.style				= UI_RIGHT;
 	displayOptionsInfo.display.color				= color_red;
 
 	displayOptionsInfo.sound.generic.type			= MTYPE_PTEXT;
 	displayOptionsInfo.sound.generic.flags			= QMF_RIGHT_JUSTIFY|QMF_PULSEIFFOCUS;
-	displayOptionsInfo.sound.generic.id				= ID_SOUND;
+	displayOptionsInfo.sound.generic.id				= ID_ЗВУК;
 	displayOptionsInfo.sound.generic.callback		= UI_DisplayOptionsMenu_Event;
 	displayOptionsInfo.sound.generic.x				= 216;
 	displayOptionsInfo.sound.generic.y				= 240;
-	displayOptionsInfo.sound.string					= "SOUND";
+	displayOptionsInfo.sound.string					= "ЗВУК";
 	displayOptionsInfo.sound.style					= UI_RIGHT;
 	displayOptionsInfo.sound.color					= color_red;
 
 	displayOptionsInfo.network.generic.type			= MTYPE_PTEXT;
 	displayOptionsInfo.network.generic.flags		= QMF_RIGHT_JUSTIFY|QMF_PULSEIFFOCUS;
-	displayOptionsInfo.network.generic.id			= ID_NETWORK;
+	displayOptionsInfo.network.generic.id			= ID_СЕТЬ;
 	displayOptionsInfo.network.generic.callback		= UI_DisplayOptionsMenu_Event;
 	displayOptionsInfo.network.generic.x			= 216;
 	displayOptionsInfo.network.generic.y			= 240 + PROP_HEIGHT;
-	displayOptionsInfo.network.string				= "NETWORK";
+	displayOptionsInfo.network.string				= "СЕТЬ";
 	displayOptionsInfo.network.style				= UI_RIGHT;
 	displayOptionsInfo.network.color				= color_red;
 

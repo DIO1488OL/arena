@@ -259,7 +259,7 @@ UI_VoteMenu_Gametype_Draw
 =================
 */
 static void UI_VoteMenu_Gametype_Draw( void ) {
-	UI_DrawBannerString( 320, 16, "CALL VOTE GAMETYPE", UI_CENTER, color_white );
+	UI_DrawBannerString( 320, 16, "ПРЕДЛОЖИТЬ РЕЖИМ", UI_CENTER, color_white );
 	UI_DrawNamedPic( 320-233, 240-166, 466, 332, ART_BACKGROUND );
 
 	// standard menu drawing
@@ -285,7 +285,7 @@ void UI_VoteGametypeMenuInternal( void )
     s_votemenu_Gametype.banner.generic.type  = MTYPE_BTEXT;
     s_votemenu_Gametype.banner.generic.x	  = 320;
     s_votemenu_Gametype.banner.generic.y	  = 16;
-    s_votemenu_Gametype.banner.string		  = "CALL VOTE GAMETYPE";
+    s_votemenu_Gametype.banner.string		  = "ПРЕДЛОЖИТЬ РЕЖИМ";
     s_votemenu_Gametype.banner.color	      = color_white;
     s_votemenu_Gametype.banner.style	      = UI_CENTER;
 
