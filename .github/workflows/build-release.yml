@@ -50,6 +50,14 @@ jobs:
           which zipalign
           which apksigner
 
+      - name: Add legacy NDK tool aliases
+        run: |
+          LLVM_BIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          LEGACY_BIN="$RUNNER_TEMP/android-legacy-tools"
+          mkdir -p "$LEGACY_BIN"
+          ln -sf "$LLVM_BIN/llvm-ar" "$LEGACY_BIN/armv7a-linux-androideabi21-ar"
+          echo "PATH=$LEGACY_BIN:$PATH" >> "$GITHUB_ENV"
+
       - name: Setup Android Licenses & Debug Keystore
         working-directory: project
         run: |
