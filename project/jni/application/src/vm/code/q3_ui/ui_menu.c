@@ -126,6 +126,8 @@ Main_MenuEvent
 =================
 */
 void Main_MenuEvent (void* ptr, int event) {
+	char inviteName[64];
+
 	if( event != QM_ACTIVATED ) {
 		return;
 	}
@@ -143,9 +145,10 @@ void Main_MenuEvent (void* ptr, int event) {
 		break;
 
 	case ID_CREATE_TEAM:
-		/* Запускаем штатный мастер listen-сервера с командными правилами. */
+		/* Код виден в списке серверов: им можно поделиться вместе с паролем. */
 		trap_Cvar_SetValue( "g_gametype", GT_TEAM );
-		trap_Cvar_Set( "sv_hostname", "Арена — Команда Лорда" );
+		Com_sprintf( inviteName, sizeof(inviteName), "Арена | КОД %03d", trap_Milliseconds() % 1000 );
+		trap_Cvar_Set( "sv_hostname", inviteName );
 		UI_StartServerMenu( qtrue );
 		break;
 

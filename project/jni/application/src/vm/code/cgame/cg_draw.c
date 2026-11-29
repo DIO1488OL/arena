@@ -3282,6 +3282,38 @@ void CG_DrawTimedMenus( void ) {
 CG_Draw2D
 =================
 */
+static void CG_DrawTeamStoryHint( void ) {
+	int i;
+	int players = 0;
+	const char *hint;
+	int width;
+
+	if ( cgs.gametype < GT_TEAM || cgs.ffa_gt == 1 ) {
+		return;
+	}
+
+	for ( i = 0; i < cgs.maxclients; i++ ) {
+		if ( cgs.clientinfo[i].infoValid ) {
+			players++;
+		}
+	}
+
+	if ( players < 2 ) {
+		return;
+	}
+
+	if ( players == 2 ) {
+		hint = "СЮЖЕТ: ВДВОЁМ УДЕРЖИТЕ ВОРОТА АРЕНЫ";
+	} else if ( players == 3 ) {
+		hint = "СЮЖЕТ: ТРОЕ СТРАЖЕЙ, ОДНА ЦЕЛЬ — ПЕЧАТЬ БРАНДО";
+	} else {
+		hint = "СЮЖЕТ: ОТРЯД ЛОРДА БРАНДО, ВПЕРЁД К ПОБЕДЕ";
+	}
+
+	width = CG_DrawStrlen( hint ) * SMALLCHAR_WIDTH;
+	CG_DrawSmallString( 320 - width / 2, 58, hint, 0.85f );
+}
+
 static void CG_Draw2D(stereoFrame_t stereoFrame)
 {
 #ifdef MISSIONPACK
@@ -3353,6 +3385,7 @@ static void CG_Draw2D(stereoFrame_t stereoFrame)
 
 	CG_DrawVote();
 	CG_DrawTeamVote();
+	CG_DrawTeamStoryHint();
 
 	CG_DrawLagometer();
 

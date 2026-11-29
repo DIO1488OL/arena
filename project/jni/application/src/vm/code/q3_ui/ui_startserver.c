@@ -96,18 +96,18 @@ typedef struct {
 static startserver_t s_startserver;
 
 static const char *gametype_items[] = {
-	"Free For All",
-	"Team Deathmatch",
-	"Tournament",
-	"Capture the Flag",
-        "One Flag Capture",
-        "Overload",
-        "Harvester",
-	"Elimination",
-	"CTF Elimination",
-	"Last Man Standing",
-	"Double Domination",
-        "Domination",
+	"Каждый сам за себя",
+	"Командный бой",
+	"Турнир",
+	"Захват флага",
+        "Один флаг",
+        "Перегрузка",
+        "Жатва",
+	"Уничтожение",
+	"Уничтожение флага",
+	"Последний выживший",
+	"Двойное господство",
+        "Господство",
 	NULL
 };
 
@@ -779,6 +779,7 @@ typedef struct {
 	menufield_s			flaglimit;
 	menuradiobutton_s	friendlyfire;
 	menufield_s			hostname;
+	menufield_s			password;
 	//menuradiobutton_s	pure;
         //menuradiobutton_s	lan;
         menulist_s		pmove;
@@ -814,8 +815,8 @@ typedef struct {
 static serveroptions_t s_serveroptions;
 
 static const char *public_list[] = {
-	"LAN only",
-	"Online",
+	"Только локальная сеть",
+	"Онлайн",
 	NULL
 };
 
@@ -1037,6 +1038,7 @@ static void ServerOptions_Start( void ) {
                 break;
         };
 	trap_Cvar_Set("sv_hostname", s_serveroptions.hostname.field.buffer );
+	trap_Cvar_Set("g_password", s_serveroptions.password.field.buffer );
 	trap_Cvar_SetValue("timescale", s_serveroptions.timescale.curvalue);
 
 	// the wait commands will allow the dedicated to take effect
@@ -1526,6 +1528,7 @@ static void ServerOptions_SetMenuItems( void ) {
 	}
 
 	Q_strncpyz( s_serveroptions.hostname.field.buffer, UI_Cvar_VariableString( "sv_hostname" ), sizeof( s_serveroptions.hostname.field.buffer ) );
+	Q_strncpyz( s_serveroptions.password.field.buffer, UI_Cvar_VariableString( "g_password" ), sizeof( s_serveroptions.password.field.buffer ) );
 	s_serveroptions.timescale.curvalue = Com_Clamp( 0.5, 1, trap_Cvar_VariableValue( "timescale" ) );
 	//s_serveroptions.pure.curvalue = Com_Clamp( 0, 1, trap_Cvar_VariableValue( "sv_pure" ) );
         //s_serveroptions.lan.curvalue = Com_Clamp( 0, 1, trap_Cvar_VariableValue( "sv_lanforcerate" ) );
@@ -1763,17 +1766,26 @@ static void ServerOptions_MenuInit( qboolean multiplayer ) {
 	if( s_serveroptions.multiplayer ) {
 		y += BIGCHAR_HEIGHT+2;
 		s_serveroptions.hostname.generic.type       = MTYPE_FIELD;
-		s_serveroptions.hostname.generic.name       = "Hostname:";
+		s_serveroptions.hostname.generic.name       = "Имя сервера:";
 		s_serveroptions.hostname.generic.flags      = QMF_SMALLFONT;
 		s_serveroptions.hostname.generic.x          = OPTIONS_X;
 		s_serveroptions.hostname.generic.y	        = y;
-		s_serveroptions.hostname.field.widthInChars = 18;
-		s_serveroptions.hostname.field.maxchars     = 64;
+	s_serveroptions.hostname.field.widthInChars = 18;
+	s_serveroptions.hostname.field.maxchars     = 64;
 
-		y += BIGCHAR_HEIGHT+2;
-		s_serveroptions.public.generic.type			= MTYPE_SPINCONTROL;
-		s_serveroptions.public.generic.flags		= QMF_SMALLFONT;
-		s_serveroptions.public.generic.name			= "Server type:";
+	y += BIGCHAR_HEIGHT+2;
+	s_serveroptions.password.generic.type       = MTYPE_FIELD;
+	s_serveroptions.password.generic.name       = "Пароль команды:";
+	s_serveroptions.password.generic.flags      = QMF_SMALLFONT;
+	s_serveroptions.password.generic.x          = OPTIONS_X;
+	s_serveroptions.password.generic.y          = y;
+	s_serveroptions.password.field.widthInChars = 18;
+	s_serveroptions.password.field.maxchars     = 32;
+
+	y += BIGCHAR_HEIGHT+2;
+	s_serveroptions.public.generic.type			= MTYPE_SPINCONTROL;
+	s_serveroptions.public.generic.flags		= QMF_SMALLFONT;
+	s_serveroptions.public.generic.name			= "Доступность:";
 		s_serveroptions.public.generic.x			= OPTIONS_X;
 		s_serveroptions.public.generic.y			= y;
 		s_serveroptions.public.itemnames			= public_list;
@@ -1783,7 +1795,7 @@ static void ServerOptions_MenuInit( qboolean multiplayer ) {
 		s_serveroptions.bad_nat_warning.generic.flags = QMF_LEFT_JUSTIFY;
 		s_serveroptions.bad_nat_warning.generic.x	 = OPTIONS_X - 104;
 		s_serveroptions.bad_nat_warning.generic.y	 = y;
-		s_serveroptions.bad_nat_warning.string		 = "Server type:  ^1LAN only";
+	s_serveroptions.bad_nat_warning.string		 = "Доступность:  ^1только локальная сеть";
 		s_serveroptions.bad_nat_warning.style		 = UI_LEFT|UI_SMALLFONT;
 		s_serveroptions.bad_nat_warning.color		 = text_color_normal;
 	}
@@ -1921,7 +1933,8 @@ static void ServerOptions_MenuInit( qboolean multiplayer ) {
         Menu_AddItem( &s_serveroptions.menu, &s_serveroptions.pmove );
 	if( s_serveroptions.multiplayer ) {
                 //Menu_AddItem( &s_serveroptions.menu, &s_serveroptions.lan );
-		Menu_AddItem( &s_serveroptions.menu, &s_serveroptions.hostname );
+			Menu_AddItem( &s_serveroptions.menu, &s_serveroptions.hostname );
+			Menu_AddItem( &s_serveroptions.menu, &s_serveroptions.password );
 		if (cl_natType.integer == NAT_TYPE_GOOD || cl_publicIPv6.integer)
 			Menu_AddItem( &s_serveroptions.menu, &s_serveroptions.public );
 		else
