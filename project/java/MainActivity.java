@@ -43,7 +43,6 @@ import android.widget.RelativeLayout;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.Guideline;
 import androidx.constraintlayout.widget.ConstraintSet;
-import android.graphics.drawable.Drawable;
 import android.graphics.Color;
 import android.content.res.Configuration;
 import android.content.pm.ApplicationInfo;
@@ -56,6 +55,11 @@ import android.view.MenuItem;
 import android.view.Menu;
 import android.view.Gravity;
 import android.text.method.TextKeyListener;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.Animation;
+import android.view.animation.AnimationSet;
+import android.view.animation.ScaleAnimation;
+import android.view.animation.DecelerateInterpolator;
 import java.util.LinkedList;
 import java.io.SequenceInputStream;
 import java.io.BufferedInputStream;
@@ -136,6 +140,7 @@ public class MainActivity extends Activity
 		_layout.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
 		_layout2 = new LinearLayout(this);
+		_layout2.setOrientation(LinearLayout.VERTICAL);
 		_layout2.setId(View.generateViewId());
 		_layout2.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0));
 		loadingDialog = new ProgressDialog(this);
@@ -171,14 +176,21 @@ public class MainActivity extends Activity
 		ImageView img = new ImageView(this);
 
 		img.setScaleType(ImageView.ScaleType.FIT_CENTER /* FIT_XY */ );
-		try
-		{
-			img.setImageDrawable(Drawable.createFromStream(getAssets().open("logo.png"), "logo.png"));
-		}
-		catch(Exception e)
-		{
-			img.setImageResource(R.drawable.publisherlogo);
-		}
+		AnimationSet logoAnimation = new AnimationSet(true);
+		logoAnimation.setInterpolator(new DecelerateInterpolator());
+		AlphaAnimation logoPulse = new AlphaAnimation(0.82f, 1.0f);
+		logoPulse.setDuration(1400);
+		logoPulse.setRepeatMode(Animation.REVERSE);
+		logoPulse.setRepeatCount(Animation.INFINITE);
+		ScaleAnimation logoBreath = new ScaleAnimation(0.97f, 1.0f, 0.97f, 1.0f,
+				Animation.RELATIVE_TO_SELF, 0.5f, Animation.RELATIVE_TO_SELF, 0.5f);
+		logoBreath.setDuration(1400);
+		logoBreath.setRepeatMode(Animation.REVERSE);
+		logoBreath.setRepeatCount(Animation.INFINITE);
+		logoAnimation.addAnimation(logoPulse);
+		logoAnimation.addAnimation(logoBreath);
+		img.setImageResource(R.drawable.arena_launcher_icon);
+		img.startAnimation(logoAnimation);
 		img.setId(View.generateViewId());
 		img.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0));
 
@@ -358,10 +370,24 @@ public class MainActivity extends Activity
 			Parent._tv = new TextView(Parent);
 			Parent._tv.setMaxLines(2); // To show some long texts on smaller devices
 			Parent._tv.setMinLines(2); // Otherwise the background picture is getting resized at random, which does not look good
-			Parent._tv.setText(R.string.init);
+			Parent._tv.setText("Загрузка 1…2…3");
+			Parent._tv.setTextColor(Color.WHITE);
+			Parent._tv.setTextSize(18);
+			Parent._tv.setGravity(Gravity.CENTER);
+			AlphaAnimation statusPulse = new AlphaAnimation(0.68f, 1.0f);
+			statusPulse.setDuration(800);
+			statusPulse.setRepeatMode(Animation.REVERSE);
+			statusPulse.setRepeatCount(Animation.INFINITE);
+			Parent._tv.startAnimation(statusPulse);
 			// Padding is a good idea because if the display device is a TV the edges might be cut off
-			Parent._tv.setPadding((int)(width * 0.1), (int)(height * 0.1), (int)(width * 0.1), 0);
-			Parent._layout2.addView(Parent._tv);
+			Parent._tv.setPadding((int)(width * 0.05), (int)(height * 0.02), (int)(width * 0.05), 0);
+			Parent._layout2.addView(Parent._tv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f));
+			TextView author = new TextView(Parent);
+			author.setText("Автор: Лорд Брандо");
+			author.setTextColor(Color.LTGRAY);
+			author.setTextSize(12);
+			author.setGravity(Gravity.CENTER);
+			Parent._layout2.addView(author, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 		}
 	}
 

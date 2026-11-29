@@ -158,7 +158,11 @@ void S_Base_StartCapture( void )
 		spec.size = clc.speexFrameSize * 10; // speexFrameSize = 10 ms, which is too CPU-intensive, so we'll use 100 ms
 		spec.callback = rec_callback;
 		spec.userdata = NULL;
-		SDL_ANDROID_OpenAudioRecording(&spec);
+		if ( !SDL_ANDROID_OpenAudioRecording(&spec) ) {
+			// Permission may have been denied or the recorder may not be ready yet.
+			// Leave the device marked closed so the next push-to-talk can retry.
+			return;
+		}
 		rec_audio_device_opened = 1;
 	}
 	rec_pos = 0;

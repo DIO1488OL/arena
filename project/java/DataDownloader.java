@@ -573,7 +573,18 @@ class DataDownloader extends Thread
 		}
 
 		if( !copyUnpackFileStream(stream, path, url, DoNotUnzip, FileInAssets, FileInExpansion, totalLen, partialDownloadLen, request, downloadCount, downloadTotal) )
+		{
+			try { stream.close(); } catch (IOException ignored) { }
+			if( !DoNotUnzip && !FileInAssets && !FileInExpansion && downloadUrlIndex + 1 < downloadUrls.length )
+			{
+				StringBuilder fallbackSources = new StringBuilder(downloadUrls[0]);
+				for( int i = downloadUrlIndex + 1; i < downloadUrls.length; i++ )
+					fallbackSources.append("|").append(downloadUrls[i]);
+				Status.setText(res.getString(R.string.retry_data_source));
+				return DownloadDataFile(fallbackSources.toString(), DownloadFlagFileName, downloadCount, downloadTotal, downloadIndex);
+			}
 			return false;
+		}
 
 		OutputStream out = null;
 		path = getOutFilePath(DownloadFlagFileName);
@@ -583,7 +594,7 @@ class DataDownloader extends Thread
 			out.flush();
 			out.close();
 		} catch( java.io.IOException e ) {
-			Status.setText( res.getString(R.string.error_write, path) + ": " + e.getMessage() );
+			Status.setText( res.getString(R.string.error_write) );
 			return false;
 		};
 		Status.setText( downloadCount + "/" + downloadTotal + ": " + res.getString(R.string.dl_finished) );
@@ -673,7 +684,7 @@ class DataDownloader extends Thread
 				out.close();
 				out = null;
 			} catch( java.io.IOException e ) {
-				Status.setText( res.getString(R.string.error_write, path) + ": " + e.getMessage() );
+				Status.setText( res.getString(R.string.error_write) );
 				Log.i("SDL", "Saving file '" + path + "' - error writing: " + e.toString());
 				return false;
 			}
@@ -708,7 +719,7 @@ class DataDownloader extends Thread
 					if( entry != null )
 						Log.i("SDL", "Reading from zip file '" + url + "' entry '" + entry.getName() + "'");
 				} catch( java.io.IOException e ) {
-					Status.setText( res.getString(R.string.error_dl_from, url) );
+					Status.setText( res.getString(R.string.error_data_archive) );
 					Log.i("SDL", "Error reading from zip file '" + url + "': " + e.toString());
 					return false;
 				}
@@ -805,7 +816,11 @@ class DataDownloader extends Thread
 					out.close();
 					out = null;
 				} catch( java.io.IOException e ) {
-					Status.setText( res.getString(R.string.error_write, path) + ": " + e.getMessage() );
+					try { if( out != null ) out.close(); } catch( IOException ignored ) { }
+					File incompleteFile = new File(path);
+					if( incompleteFile.exists() && !incompleteFile.delete() )
+						Log.i("SDL", "Could not remove incomplete file: " + path);
+					Status.setText( res.getString(R.string.error_data_archive) );
 					Log.i("SDL", "Saving file '" + path + "' - error writing or downloading: " + e.toString());
 					return false;
 				}
@@ -834,7 +849,7 @@ class DataDownloader extends Thread
 						//throw new Exception();
 					}
 				} catch( Exception e ) {
-					Status.setText( res.getString(R.string.error_write, path) + ": " + e.getMessage() );
+					Status.setText( res.getString(R.string.error_write) );
 					return false;
 				}
 				Log.i("SDL", "Saving file '" + path + "' done");
@@ -879,4 +894,3 @@ class DataDownloader extends Thread
 	private MainActivity Parent;
 	private String outFilesDir = null;
 }
-

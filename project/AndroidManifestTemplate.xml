@@ -6,7 +6,7 @@
 	  android:installLocation="auto"
 >
 	<application android:label="@string/app_name"
-				 android:icon="@drawable/icon"
+				 android:icon="@drawable/arena_launcher_icon"
 				 android:allowBackup="true"
 				 android:banner="@drawable/banner"
 				 android:isGame="true"

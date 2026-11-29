@@ -12,14 +12,16 @@
     <string name="device_change_cfg">Change device configuration</string>
 
     <string name="download_unneeded">No need to download</string>
-    <string name="connecting_to">Connecting to %s</string>
-    <string name="failed_connecting_to">Failed connecting to %s</string>
-    <string name="error_connecting_to">Error connecting to %s</string>
-    <string name="dl_from">Downloading data from %s</string>
-    <string name="error_dl_from">Error downloading data from %s</string>
-    <string name="error_write">Error writing to %s</string>
-    <string name="dl_progress">%1$.0f%% done: file %2$s</string>
-    <string name="dl_finished">Finished</string>
+    <string name="connecting_to">Подготовка загрузки</string>
+    <string name="failed_connecting_to">Не удалось подключиться к источнику данных</string>
+    <string name="error_connecting_to">Ошибка соединения. Попробуйте позже</string>
+    <string name="dl_from">Загрузка игровых данных</string>
+    <string name="error_dl_from">Не удалось загрузить игровые данные</string>
+    <string name="error_write">Не удалось сохранить игровые данные</string>
+    <string name="dl_progress">Загружено: %1$.0f%%</string>
+    <string name="dl_finished">Загрузка завершена</string>
+    <string name="error_data_archive">Архив повреждён. Проверяем другой источник…</string>
+    <string name="retry_data_source">Проверяем другой источник загрузки…</string>
 
     <string name="storage_phone">Internal storage - %d MB free</string>
     <string name="storage_sd">SD card storage - %d MB free</string>
@@ -199,13 +201,14 @@
     <string name="gamehelper_app_misconfigured">The application is incorrectly configured. Check that the package name and signing certificate match the client ID created in Developer Console. Also, if the application is not yet published, check that the account you are trying to sign in with is listed as a tester account. See logs for more information.</string>
     <string name="gamehelper_license_failed">License check failed.</string>
     <string name="gamehelper_unknown_error">Unknown error.</string>
-    <string name="accessing_network">Accessing network, please wait</string>
+    <string name="accessing_network">Подключение к сети, подождите</string>
 
     <string name="google_play_game_services_app_id" translatable="false">==GOOGLEPLAYGAMESERVICES_APP_ID==</string>
 
-    <string name="restarting_please_wait">Restarting, please wait.</string>
+    <string name="restarting_please_wait">Перезапуск, пожалуйста, подождите</string>
 
-    <string name="notification_app_is_running">%s is running</string>
-    <string name="notification_stop">Stop</string>
+    <string name="notification_app_is_running">%s работает</string>
+    <string name="notification_running">Арена работает</string>
+    <string name="notification_stop">Остановить</string>
 
 </resources>
