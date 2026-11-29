@@ -178,7 +178,7 @@ static void UI_Challenges_Init( void ) {
 	challenges.headlines[0].generic.callback	= UI_Challenges_Event;
 	challenges.headlines[0].generic.x			= 216;
 	challenges.headlines[0].generic.y			= 240 - 2 * PROP_HEIGHT;
-	challenges.headlines[0].string				= "GENERAL";
+		challenges.headlines[0].string				= "ОБЩИЕ";
 	challenges.headlines[0].style				= UI_RIGHT;
 	challenges.headlines[0].color				= color_red;
 
@@ -188,7 +188,7 @@ static void UI_Challenges_Init( void ) {
 	challenges.headlines[1].generic.callback		= UI_Challenges_Event;
 	challenges.headlines[1].generic.x			= 216;
 	challenges.headlines[1].generic.y			= 240 - PROP_HEIGHT;
-	challenges.headlines[1].string				= "GAMETYPES";
+		challenges.headlines[1].string				= "РЕЖИМЫ";
 	challenges.headlines[1].style				= UI_RIGHT;
 	challenges.headlines[1].color				= color_red;
 
@@ -198,7 +198,7 @@ static void UI_Challenges_Init( void ) {
 	challenges.headlines[2].generic.callback		= UI_Challenges_Event;
 	challenges.headlines[2].generic.x				= 216;
 	challenges.headlines[2].generic.y				= 240;
-	challenges.headlines[2].string					= "WEAPONS";
+		challenges.headlines[2].string					= "ОРУЖИЕ";
 	challenges.headlines[2].style					= UI_RIGHT;
 	challenges.headlines[2].color					= color_red;
 
@@ -208,7 +208,7 @@ static void UI_Challenges_Init( void ) {
 	challenges.headlines[3].generic.callback		= UI_Challenges_Event;
 	challenges.headlines[3].generic.x			= 216;
 	challenges.headlines[3].generic.y			= 240 + PROP_HEIGHT;
-	challenges.headlines[3].string				= "AWARDS";
+		challenges.headlines[3].string				= "НАГРАДЫ";
 	challenges.headlines[3].style				= UI_RIGHT;
 	challenges.headlines[3].color				= color_red;
 
@@ -218,7 +218,7 @@ static void UI_Challenges_Init( void ) {
 	challenges.headlines[4].generic.callback		= UI_Challenges_Event;
 	challenges.headlines[4].generic.x			= 216;
 	challenges.headlines[4].generic.y			= 240 + PROP_HEIGHT*2;
-	challenges.headlines[4].string				= "POWERUPS";
+		challenges.headlines[4].string				= "УСИЛЕНИЯ";
 	challenges.headlines[4].style				= UI_RIGHT;
 	challenges.headlines[4].color				= color_red;
 
@@ -226,13 +226,13 @@ static void UI_Challenges_Init( void ) {
         challenges.notice.generic.flags	= QMF_CENTER_JUSTIFY|QMF_INACTIVE|QMF_SMALLFONT;
         challenges.notice.generic.x     = 160;
         challenges.notice.generic.y     = 430;
-        challenges.notice.string        = "Only results against";
+	        challenges.notice.string        = "Учитываются результаты против";
 
         challenges.notice2.generic.type          = MTYPE_TEXT;
         challenges.notice2.generic.flags	= QMF_CENTER_JUSTIFY|QMF_INACTIVE|QMF_SMALLFONT;
         challenges.notice2.generic.x     = 160;
         challenges.notice2.generic.y     = 430+PROP_HEIGHT-10;
-        challenges.notice2.string        = "humans are counted";
+	        challenges.notice2.string        = "живых соперников";
 
         challenges.back.generic.type		= MTYPE_BITMAP;
 	challenges.back.generic.name		= ART_BACK0;
@@ -251,9 +251,9 @@ static void UI_Challenges_Init( void ) {
 
 case 0: 
 //Overall statistics
-challenges.entry[0].string = "Kills:";
+challenges.entry[0].string = "Фраги:";
 challenges.entryInt[0] = getChallenge(GENERAL_TOTALKILLS);
-challenges.entry[1].string = "Deaths:";
+challenges.entry[1].string = "Погибшие:";
 challenges.entryInt[1] = getChallenge(GENERAL_TOTALDEATHS);
 
 challenges.numberOfEntries = 2;
@@ -261,29 +261,29 @@ break;
 
 case 1: 
 //Gametype wins
-challenges.entry[0].string = "Deathmatch:";
+challenges.entry[0].string = "Бой на смерть:";
 challenges.entryInt[0] = getChallenge(GAMETYPES_FFA_WINS);
-challenges.entry[1].string = "Tournament:";
+challenges.entry[1].string = "Турнир:";
 challenges.entryInt[1] = getChallenge(GAMETYPES_TOURNEY_WINS);
-challenges.entry[2].string = "Team Deathmatch:";
+challenges.entry[2].string = "Командный бой:";
 challenges.entryInt[2] = getChallenge(GAMETYPES_TDM_WINS);
-challenges.entry[3].string = "Capture the flag:";
+challenges.entry[3].string = "Захват флага:";
 challenges.entryInt[3] = getChallenge(GAMETYPES_CTF_WINS);
-challenges.entry[4].string = "One flag capture:";
+challenges.entry[4].string = "Один флаг:";
 challenges.entryInt[4] = getChallenge(GAMETYPES_1FCTF_WINS);
-challenges.entry[5].string = "Obelisk:";
+challenges.entry[5].string = "Обелиск:";
 challenges.entryInt[5] = getChallenge(GAMETYPES_OVERLOAD_WINS);
-challenges.entry[6].string = "Harvester:";
+challenges.entry[6].string = "Жатва:";
 challenges.entryInt[6] = getChallenge(GAMETYPES_HARVESTER_WINS);
-challenges.entry[7].string = "Elimination:";
+challenges.entry[7].string = "Устранение:";
 challenges.entryInt[7] = getChallenge(GAMETYPES_ELIMINATION_WINS);
-challenges.entry[8].string = "CTF Elimination:";
+challenges.entry[8].string = "Устранение с флагом:";
 challenges.entryInt[8] = getChallenge(GAMETYPES_CTF_ELIMINATION_WINS);
-challenges.entry[9].string = "Last man standing:";
+challenges.entry[9].string = "Последний выживший:";
 challenges.entryInt[9] = getChallenge(GAMETYPES_LMS_WINS);
-challenges.entry[10].string = "Double Domination:";
+challenges.entry[10].string = "Двойное господство:";
 challenges.entryInt[10] = getChallenge(GAMETYPES_DD_WINS);
-challenges.entry[11].string = "Domination:";
+challenges.entry[11].string = "Господство:";
 challenges.entryInt[11] = getChallenge(GAMETYPES_DOM_WINS);
 
 challenges.numberOfEntries = 12;
@@ -291,39 +291,39 @@ break;
 
 case 2: 
 //Weapon kills
-challenges.entry[0].string = "Gauntlet:";
+challenges.entry[0].string = "Перчатка:";
 challenges.entryInt[0] = getChallenge(WEAPON_GAUNTLET_KILLS);
-challenges.entry[1].string = "Machinegun:";
+challenges.entry[1].string = "Пулемёт:";
 challenges.entryInt[1] = getChallenge(WEAPON_MACHINEGUN_KILLS);
-challenges.entry[2].string = "Shotgun:";
+challenges.entry[2].string = "Дробовик:";
 challenges.entryInt[2] = getChallenge(WEAPON_SHOTGUN_KILLS);
-challenges.entry[3].string = "Granade launcher:";
+challenges.entry[3].string = "Гранатомёт:";
 challenges.entryInt[3] = getChallenge(WEAPON_GRANADE_KILLS);
-challenges.entry[4].string = "Rocket launcher:";
+challenges.entry[4].string = "Ракетница:";
 challenges.entryInt[4] = getChallenge(WEAPON_ROCKET_KILLS);
-challenges.entry[5].string = "Lightning gun:";
+challenges.entry[5].string = "Молниемёт:";
 challenges.entryInt[5] = getChallenge(WEAPON_LIGHTNING_KILLS);
-challenges.entry[6].string = "Plasma gun:";
+challenges.entry[6].string = "Плазмомёт:";
 challenges.entryInt[6] = getChallenge(WEAPON_PLASMA_KILLS);
-challenges.entry[7].string = "Railgun:";
+challenges.entry[7].string = "Рельса:";
 challenges.entryInt[7] = getChallenge(WEAPON_RAIL_KILLS);
-challenges.entry[8].string = "BFG:";
+challenges.entry[8].string = "БФГ:";
 challenges.entryInt[8] = getChallenge(WEAPON_BFG_KILLS);
-challenges.entry[9].string = "Grapple:";
+challenges.entry[9].string = "Крюк:";
 challenges.entryInt[9] = getChallenge(WEAPON_GRAPPLE_KILLS);
-challenges.entry[10].string = "Chaingun:";
+challenges.entry[10].string = "Цепной пулемёт:";
 challenges.entryInt[10] = getChallenge(WEAPON_CHAINGUN_KILLS);
-challenges.entry[11].string = "Nailgun:";
+challenges.entry[11].string = "Гвоздомёт:";
 challenges.entryInt[11] = getChallenge(WEAPON_NAILGUN_KILLS);
-challenges.entry[12].string = "Mines:";
+challenges.entry[12].string = "Мины:";
 challenges.entryInt[12] = getChallenge(WEAPON_MINE_KILLS);
-challenges.entry[13].string = "Push kills:";
+challenges.entry[13].string = "Сбросы:";
 challenges.entryInt[13] = getChallenge(WEAPON_PUSH_KILLS);
-challenges.entry[14].string = "Instant rail:";
+challenges.entry[14].string = "Мгновенная рельса:";
 challenges.entryInt[14] = getChallenge(WEAPON_INSTANT_RAIL_KILLS);
-challenges.entry[15].string = "Telefrags:";
+challenges.entry[15].string = "Теле-фраги:";
 challenges.entryInt[15] = getChallenge(WEAPON_TELEFRAG_KILLS);
-challenges.entry[16].string = "Crushing:";
+challenges.entry[16].string = "Раздавливание:";
 challenges.entryInt[16] = getChallenge(WEAPON_CRUSH_KILLS);
 
 challenges.numberOfEntries = 17;
@@ -331,17 +331,17 @@ break;
 
 case 3: 
 //Awards
-challenges.entry[0].string = "Gauntlet:";
+challenges.entry[0].string = "Перчатка:";
 challenges.entryInt[0] = getChallenge(WEAPON_GAUNTLET_KILLS);
-challenges.entry[1].string = "Impressive:";
+challenges.entry[1].string = "Впечатляюще:";
 challenges.entryInt[1] = getChallenge(AWARD_IMPRESSIVE);
-challenges.entry[2].string = "Excelent:";
+challenges.entry[2].string = "Отлично:";
 challenges.entryInt[2] = getChallenge(AWARD_EXCELLENT);
-challenges.entry[3].string = "Capture:";
+challenges.entry[3].string = "Захват:";
 challenges.entryInt[3] = getChallenge(AWARD_CAPTURE);
-challenges.entry[4].string = "Assist:";
+challenges.entry[4].string = "Помощь:";
 challenges.entryInt[4] = getChallenge(AWARD_ASSIST);
-challenges.entry[5].string = "Defence:";
+challenges.entry[5].string = "Оборона:";
 challenges.entryInt[5] = getChallenge(AWARD_DEFENCE);
 
 challenges.numberOfEntries = 6;
@@ -349,29 +349,29 @@ break;
 
 case 4: 
 //Power-ups
-challenges.entry[0].string = "Quad kills:";
+challenges.entry[0].string = "Убийства с усилением:";
 challenges.entryInt[0] = getChallenge(POWERUP_QUAD_KILL);
-challenges.entry[1].string = "2 fast 4 U:";
+challenges.entry[1].string = "Скорость:";
 challenges.entryInt[1] = getChallenge(POWERUP_SPEED_KILL);
-challenges.entry[2].string = "I'm flying:";
+challenges.entry[2].string = "Полёт:";
 challenges.entryInt[2] = getChallenge(POWERUP_FLIGHT_KILL);
-challenges.entry[3].string = "They didn't see me:";
+challenges.entry[3].string = "Невидимость:";
 challenges.entryInt[3] = getChallenge(POWERUP_INVIS_KILL);
-challenges.entry[4].string = "Killing machine:";
+challenges.entry[4].string = "Машина убийств:";
 challenges.entryInt[4] = getChallenge(POWERUP_MULTI_KILL);
-challenges.entry[5].string = "Counter Quad:";
+challenges.entry[5].string = "Против усиления:";
 challenges.entryInt[5] = getChallenge(POWERUP_COUNTER_QUAD);
-challenges.entry[6].string = "Not fast enough:";
+challenges.entry[6].string = "Не успел:";
 challenges.entryInt[6] = getChallenge(POWERUP_COUNTER_SPEED);
-challenges.entry[7].string = "You cannot hide:";
+challenges.entry[7].string = "Не спрячешься:";
 challenges.entryInt[7] = getChallenge(POWERUP_COUNTER_INVIS);
-challenges.entry[8].string = "Fall deep:";
+challenges.entry[8].string = "Глубокое падение:";
 challenges.entryInt[8] = getChallenge(POWERUP_COUNTER_FLIGHT);
-challenges.entry[9].string = "Counter battlesuit:";
+challenges.entry[9].string = "Против брони:";
 challenges.entryInt[9] = getChallenge(POWERUP_COUNTER_ENVIR);
-challenges.entry[10].string = "Counter regen:";
+challenges.entry[10].string = "Против регенерации:";
 challenges.entryInt[10] = getChallenge(POWERUP_COUNTER_REGEN);
-challenges.entry[11].string = "Counter multi:";
+challenges.entry[11].string = "Против серии:";
 challenges.entryInt[11] = getChallenge(POWERUP_COUNTER_MULTI);
 
 challenges.numberOfEntries = 12;

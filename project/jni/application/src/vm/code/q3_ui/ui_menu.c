@@ -76,6 +76,11 @@ typedef struct {
 
 static mainmenu_t s_main;
 
+/* Небольшая эволюция палитры: тёплое золото для акцентов и холодная
+ * бирюзовая линия для глубины. Основной характер меню остаётся прежним. */
+static const vec4_t arena_gold = { 1.0f, 0.68f, 0.20f, 1.0f };
+static const vec4_t arena_cyan = { 0.18f, 0.72f, 0.86f, 0.72f };
+
 typedef struct {
 	menuframework_s menu;	
 	char errorMessage[4096];
@@ -224,6 +229,7 @@ static void Main_MenuDraw( void ) {
 	float			adjust;
 	float			x, y, w, h;
 	vec4_t			color = {0.2, 0.2, 1.0, 1};
+	const char *dailyGoal;
 
 	// setup the refdef
 
@@ -278,7 +284,15 @@ static void Main_MenuDraw( void ) {
 	}
 	/* Local identity: never show the upstream banner or its credits. */
 	UI_DrawProportionalString( 320, 38, "АРЕНА", UI_CENTER|UI_GIANTFONT|UI_DROPSHADOW, color_white );
-	UI_DrawProportionalString( 320, 88, "ЛОРД БРАНДО", UI_CENTER|UI_SMALLFONT|UI_DROPSHADOW, color );
+	UI_DrawProportionalString( 320, 88, "ЛОРД БРАНДО", UI_CENTER|UI_SMALLFONT|UI_DROPSHADOW, arena_gold );
+	UI_FillRect( 72, 108, 496, 2, arena_cyan );
+	UI_FillRect( 176, 112, 288, 1, arena_gold );
+	switch ( ( uis.realtime / 30000 ) % 3 ) {
+	case 0: dailyGoal = "ЦЕЛЬ ДНЯ: ТОЧНОСТЬ"; break;
+	case 1: dailyGoal = "ЦЕЛЬ ДНЯ: СКОРОСТЬ"; break;
+	default: dailyGoal = "ЦЕЛЬ ДНЯ: ВЫЖИВАНИЕ"; break;
+	}
+	UI_DrawString( 320, 418, dailyGoal, UI_CENTER|UI_SMALLFONT, arena_gold );
 	if (strlen(s_errorMessage.errorMessage))
 	{
 		UI_DrawProportionalString_AutoWrapped( 320, 192, 600, 20, s_errorMessage.errorMessage, UI_CENTER|UI_SMALLFONT|UI_DROPSHADOW, menu_text_color );
@@ -376,7 +390,7 @@ void UI_MainMenu( void ) {
 	s_main.singleplayer.generic.id			= ID_SINGLEPLAYER;
 	s_main.singleplayer.generic.callback	= Main_MenuEvent; 
 	s_main.singleplayer.string				= "ОДИНОЧНАЯ ИГРА";
-	s_main.singleplayer.color				= color_red;
+	s_main.singleplayer.color				= arena_gold;
 	s_main.singleplayer.style				= style;
 
 	y += MAIN_MENU_VERTICAL_SPACING;
@@ -387,7 +401,7 @@ void UI_MainMenu( void ) {
 	s_main.multiplayer.generic.id			= ID_MULTIPLAYER;
 	s_main.multiplayer.generic.callback		= Main_MenuEvent; 
 	s_main.multiplayer.string				= "СЕТЕВАЯ ИГРА";
-	s_main.multiplayer.color				= color_red;
+	s_main.multiplayer.color				= arena_gold;
 	s_main.multiplayer.style				= style;
 
 	y += MAIN_MENU_VERTICAL_SPACING;
@@ -398,7 +412,7 @@ void UI_MainMenu( void ) {
 	s_main.setup.generic.id					= ID_SETUP;
 	s_main.setup.generic.callback			= Main_MenuEvent; 
 	s_main.setup.string						= "НАСТРОЙКИ";
-	s_main.setup.color						= color_red;
+	s_main.setup.color						= arena_gold;
 	s_main.setup.style						= style;
 
 	y += MAIN_MENU_VERTICAL_SPACING;
@@ -409,7 +423,7 @@ void UI_MainMenu( void ) {
 	s_main.demos.generic.id					= ID_DEMOS;
 	s_main.demos.generic.callback			= Main_MenuEvent; 
 	s_main.demos.string						= "ДЕМО";
-	s_main.demos.color						= color_red;
+	s_main.demos.color						= arena_gold;
 	s_main.demos.style						= style;
 
 	/*y += MAIN_MENU_VERTICAL_SPACING;
@@ -431,7 +445,7 @@ void UI_MainMenu( void ) {
 	s_main.challenges.generic.id			= ID_CHALLENGES;
 	s_main.challenges.generic.callback		= Main_MenuEvent;
 	s_main.challenges.string				= "СТАТИСТИКА";
-	s_main.challenges.color					= color_red;
+	s_main.challenges.color					= arena_gold;
 	s_main.challenges.style					= style;
 
 	if (UI_TeamArenaExists()) {
@@ -444,7 +458,7 @@ void UI_MainMenu( void ) {
 		s_main.teamArena.generic.id				= ID_TEAMARENA;
 		s_main.teamArena.generic.callback		= Main_MenuEvent; 
 		s_main.teamArena.string					= "АРЕНА";
-		s_main.teamArena.color					= color_red;
+		s_main.teamArena.color					= arena_gold;
 		s_main.teamArena.style					= style;
 	}
 
@@ -456,7 +470,7 @@ void UI_MainMenu( void ) {
 	s_main.mods.generic.id				= ID_MODS;
 	s_main.mods.generic.callback		= Main_MenuEvent; 
 	s_main.mods.string					= "АРЕНА";
-	s_main.mods.color					= color_red;
+	s_main.mods.color					= arena_gold;
 	s_main.mods.style					= style;
 
 	y += MAIN_MENU_VERTICAL_SPACING;
@@ -467,7 +481,7 @@ void UI_MainMenu( void ) {
 	s_main.exit.generic.id					= ID_EXIT;
 	s_main.exit.generic.callback			= Main_MenuEvent; 
 	s_main.exit.string						= "ВЫХОД";
-	s_main.exit.color						= color_red;
+	s_main.exit.color						= arena_gold;
 	s_main.exit.style						= style;
 
 	s_main.aimingmode.generic.type		= MTYPE_SPINCONTROL;
