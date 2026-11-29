@@ -106,18 +106,18 @@ void CG_SetEntitySoundPosition( centity_t *cent ) {
 		vec3_t	origin;
 		float	*v;
 
-			v = cgs.inlineModelMidpoints[ cent->currentState.modelindex ];
-			VectorAdd( cent->lerpOrigin, v, origin );
-			trap_S_UpdateEntityPosition( cent->currentState.number, origin );
-			if ( cent->currentState.number < MAX_CLIENTS ) {
-				trap_S_UpdateEntityPosition( cent->currentState.number + MAX_CLIENTS + 1, origin );
-			}
-		} else {
-			trap_S_UpdateEntityPosition( cent->currentState.number, cent->lerpOrigin );
-			if ( cent->currentState.number < MAX_CLIENTS ) {
-				trap_S_UpdateEntityPosition( cent->currentState.number + MAX_CLIENTS + 1, cent->lerpOrigin );
-			}
+		v = cgs.inlineModelMidpoints[ cent->currentState.modelindex ];
+		VectorAdd( cent->lerpOrigin, v, origin );
+		trap_S_UpdateEntityPosition( cent->currentState.number, origin );
+		if ( cent->currentState.number < MAX_CLIENTS ) {
+			trap_S_UpdateEntityPosition( cent->currentState.number + MAX_CLIENTS + 1, origin );
 		}
+	} else {
+		trap_S_UpdateEntityPosition( cent->currentState.number, cent->lerpOrigin );
+		if ( cent->currentState.number < MAX_CLIENTS ) {
+			trap_S_UpdateEntityPosition( cent->currentState.number + MAX_CLIENTS + 1, cent->lerpOrigin );
+		}
+	}
 }
 
 /*
