@@ -84,6 +84,19 @@ jobs:
           echo "Checking alignment for $APK"
           ./check_elf_alignment.sh "$APK"
 
+      - name: Sign APK for installation (non-release build)
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        run: |
+          APK=$(find project/app/build/outputs/apk/release/ -name "*.apk" | head -n 1)
+          test -n "$APK"
+          "$ANDROID_SDK_ROOT/build-tools/$ANDROID_BUILD_TOOLS/apksigner" sign \
+            --ks "$HOME/.android/debug.keystore" \
+            --ks-key-alias androiddebugkey \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            "$APK"
+          "$ANDROID_SDK_ROOT/build-tools/$ANDROID_BUILD_TOOLS/apksigner" verify "$APK"
+
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
