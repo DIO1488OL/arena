@@ -34,6 +34,7 @@ MAIN MENU
 
 #define ID_SINGLEPLAYER			10
 #define ID_MULTIPLAYER			11
+#define ID_CREATE_TEAM			23
 #define ID_SETUP				12
 #define ID_DEMOS				13
 //#define ID_CINEMATICS			14
@@ -56,6 +57,7 @@ typedef struct {
 
 	menutext_s		singleplayer;
 	menutext_s		multiplayer;
+	menutext_s		createTeam;
 	menutext_s		setup;
 	menutext_s		demos;
 	//menutext_s		cinematics;
@@ -138,6 +140,13 @@ void Main_MenuEvent (void* ptr, int event) {
 		UI_ArenaServersMenu();
             else
                 UI_FirstConnectMenu();
+		break;
+
+	case ID_CREATE_TEAM:
+		/* Запускаем штатный мастер listen-сервера с командными правилами. */
+		trap_Cvar_SetValue( "g_gametype", GT_TEAM );
+		trap_Cvar_Set( "sv_hostname", "Арена — Команда Лорда" );
+		UI_StartServerMenu( qtrue );
 		break;
 
 	case ID_SETUP:
@@ -292,7 +301,7 @@ static void Main_MenuDraw( void ) {
 	case 1: dailyGoal = "ЦЕЛЬ ДНЯ: СКОРОСТЬ"; break;
 	default: dailyGoal = "ЦЕЛЬ ДНЯ: ВЫЖИВАНИЕ"; break;
 	}
-	UI_DrawString( 320, 418, dailyGoal, UI_CENTER|UI_SMALLFONT, arena_gold );
+	UI_DrawString( 320, 454, dailyGoal, UI_CENTER|UI_SMALLFONT, arena_gold );
 	if (strlen(s_errorMessage.errorMessage))
 	{
 		UI_DrawProportionalString_AutoWrapped( 320, 192, 600, 20, s_errorMessage.errorMessage, UI_CENTER|UI_SMALLFONT|UI_DROPSHADOW, menu_text_color );
@@ -403,6 +412,17 @@ void UI_MainMenu( void ) {
 	s_main.multiplayer.string				= "СЕТЕВАЯ ИГРА";
 	s_main.multiplayer.color				= arena_gold;
 	s_main.multiplayer.style				= style;
+
+	y += MAIN_MENU_VERTICAL_SPACING;
+	s_main.createTeam.generic.type			= MTYPE_PTEXT;
+	s_main.createTeam.generic.flags			= QMF_CENTER_JUSTIFY|QMF_PULSEIFFOCUS;
+	s_main.createTeam.generic.x				= 320;
+	s_main.createTeam.generic.y				= y;
+	s_main.createTeam.generic.id				= ID_CREATE_TEAM;
+	s_main.createTeam.generic.callback		= Main_MenuEvent;
+	s_main.createTeam.string					= "СОЗДАТЬ КОМАНДУ";
+	s_main.createTeam.color					= arena_gold;
+	s_main.createTeam.style					= style;
 
 	y += MAIN_MENU_VERTICAL_SPACING;
 	s_main.setup.generic.type				= MTYPE_PTEXT;
@@ -533,6 +553,7 @@ void UI_MainMenu( void ) {
 
 	Menu_AddItem( &s_main.menu,	&s_main.singleplayer );
 	Menu_AddItem( &s_main.menu,	&s_main.multiplayer );
+	Menu_AddItem( &s_main.menu,	&s_main.createTeam );
 	Menu_AddItem( &s_main.menu,	&s_main.setup );
 	Menu_AddItem( &s_main.menu,	&s_main.demos );
 	//Menu_AddItem( &s_main.menu,	&s_main.cinematics );
@@ -547,7 +568,7 @@ void UI_MainMenu( void ) {
 	{
 		menucommon_s *tapItems[] = {
 			&s_main.singleplayer.generic, &s_main.multiplayer.generic,
-			&s_main.setup.generic, &s_main.demos.generic,
+			&s_main.createTeam.generic, &s_main.setup.generic, &s_main.demos.generic,
 			&s_main.challenges.generic, &s_main.mods.generic, &s_main.exit.generic
 		};
 		int tapCount = sizeof(tapItems) / sizeof(tapItems[0]);
