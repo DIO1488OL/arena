@@ -3285,8 +3285,11 @@ CG_Draw2D
 static void CG_DrawTeamStoryHint( void ) {
 	int i;
 	int players = 0;
-	const char *hint;
-	int width;
+	int phase;
+	int elapsed;
+	const char *chapter;
+	const char *event;
+	const char *dialogue;
 
 	if ( cgs.gametype < GT_TEAM || cgs.ffa_gt == 1 ) {
 		return;
@@ -3302,16 +3305,72 @@ static void CG_DrawTeamStoryHint( void ) {
 		return;
 	}
 
+	elapsed = cg.time - cgs.levelStartTime;
+	if ( elapsed < 0 ) {
+		return;
+	}
+	phase = ( elapsed / 15000 ) % ( players == 3 ? 5 : 4 );
+
 	if ( players == 2 ) {
-		hint = "СЮЖЕТ: ВДВОЁМ УДЕРЖИТЕ ВОРОТА АРЕНЫ";
+		switch ( phase ) {
+		case 0:
+			chapter = "ГЛАВА I: ВОРОТА АРЕНЫ";
+			event = "СОБЫТИЕ: ДВА СТРАЖА ВСТАЛИ НА ПОСТ";
+			dialogue = "БРАНДО: ДЕРЖИТЕ ВОРОТА ВМЕСТЕ";
+			break;
+		case 1:
+			chapter = "ГЛАВА II: ОСКОЛОК ПЕПЛА";
+			event = "СОБЫТИЕ: ОСКОЛОК ПИТАЕТСЯ БОЕМ";
+			dialogue = "БРАНДО: ОДИН ПРИКРЫВАЕТ, ВТОРОЙ ЗАХВАТЫВАЕТ";
+			break;
+		case 2:
+			chapter = "ГЛАВА III: РАЗЛОМ";
+			event = "СОБЫТИЕ: АРЕНА ЗАКРЫВАЕТ ВЫХОДЫ";
+			dialogue = "АРЕНА: РАЗДЕЛИТЕСЬ — И Я ПОБЕЖУ";
+			break;
+		default:
+			chapter = "ФИНАЛ: ДВОЙНАЯ ПЕЧАТЬ";
+			event = "СОБЫТИЕ: ВОРОТА ОТКРЫВАЮТСЯ НА ПОСЛЕДНИЙ РАУНД";
+			dialogue = "БРАНДО: ЕЩЁ ОДНА ПОБЕДА — И ПЕЧАТЬ ЗАКРЕПЛЕНА";
+			break;
+		}
 	} else if ( players == 3 ) {
-		hint = "СЮЖЕТ: ТРОЕ СТРАЖЕЙ, ОДНА ЦЕЛЬ — ПЕЧАТЬ БРАНДО";
+		switch ( phase ) {
+		case 0:
+			chapter = "ГЛАВА I: ТРИ СТРАЖА";
+			event = "СОБЫТИЕ: ПЕЧАТЬ ОТКЛИКАЕТСЯ НА ТРЁХ БОЙЦОВ";
+			dialogue = "БРАНДО: ВЫ — НЕ ТРОЕ. ВЫ — ОДНА ЦЕПЬ";
+			break;
+		case 1:
+			chapter = "ГЛАВА II: ТРИ ОСКОЛКА";
+			event = "СОБЫТИЕ: ОТКРЫЛИСЬ ОСКОЛКИ ПЕПЛА, ГРОМА И ТЕНИ";
+			dialogue = "БРАНДО: ЗАЙМИТЕ ТРИ ТОЧКИ ОДНОВРЕМЕННО";
+			break;
+		case 2:
+			chapter = "ГЛАВА III: РАЗЛОМ";
+			event = "СОБЫТИЕ: ЗАЩИТИТЕ НОСИТЕЛЯ ПЕЧАТИ";
+			dialogue = "АРЕНА: Я ЗАСТАВЛЮ ВАС ВЫБРАТЬ, КОГО СПАСТИ";
+			break;
+		case 3:
+			chapter = "ГЛАВА IV: ЦЕНА ПЕЧАТИ";
+			event = "СОБЫТИЕ: ЭНЕРГИЯ СОБРАНА — РЕШЕНИЕ ЗА ВАМИ";
+			dialogue = "БРАНДО: ЗАПЕЧАТАТЬ АРЕНУ ИЛИ ПОДЧИНИТЬ ЕЁ";
+			break;
+		default:
+			chapter = "ФИНАЛ: ТРИ ПРОТИВ ЭХА";
+			event = "СОБЫТИЕ: ТРИ ЭХА ВЫШЛИ ИЗ РАЗЛОМА";
+			dialogue = "БРАНДО: ВЕРНИТЕ ПЕЧАТЬ. ВМЕСТЕ ДО КОНЦА";
+			break;
+		}
 	} else {
-		hint = "СЮЖЕТ: ОТРЯД ЛОРДА БРАНДО, ВПЕРЁД К ПОБЕДЕ";
+		chapter = "СЮЖЕТ: ОТРЯД ЛОРДА БРАНДО";
+		event = "СОБЫТИЕ: ПЕЧАТЬ ЖДЁТ КОМАНДУ";
+		dialogue = "БРАНДО: ВПЕРЁД К ПОБЕДЕ";
 	}
 
-	width = CG_DrawStrlen( hint ) * SMALLCHAR_WIDTH;
-	CG_DrawSmallString( 320 - width / 2, 58, hint, 0.85f );
+	CG_DrawSmallString( 12, 58, chapter, 0.9f );
+	CG_DrawSmallString( 12, 72, event, 0.8f );
+	CG_DrawSmallString( 12, 86, dialogue, 0.8f );
 }
 
 static void CG_Draw2D(stereoFrame_t stereoFrame)
