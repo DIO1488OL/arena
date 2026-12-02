@@ -26,6 +26,16 @@ jobs:
           fetch-depth: 1
           submodules: false
 
+      - name: Fetch bundled OpenArena game data
+        run: |
+          DATA_FILE=project/jni/application/src/AndroidData/data-0.8.8.zip
+          mkdir -p "$(dirname "$DATA_FILE")"
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 30 \
+            https://github.com/pelya/openarena-engine/releases/download/0.8.8.39/data-0.8.8.zip \
+            --output "$DATA_FILE"
+          test "$(stat -c %s "$DATA_FILE")" = 448241833
+          unzip -tq "$DATA_FILE"
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
