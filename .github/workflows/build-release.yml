@@ -26,6 +26,16 @@ jobs:
           fetch-depth: 1
           submodules: false
 
+      - name: Fetch bundled OpenArena game data
+        run: |
+          DATA_FILE=project/jni/application/src/AndroidData/data-0.8.8.zip
+          mkdir -p "$(dirname "$DATA_FILE")"
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 30 \
+            https://github.com/pelya/openarena-engine/releases/download/0.8.8.39/data-0.8.8.zip \
+            --output "$DATA_FILE"
+          test "$(stat -c %s "$DATA_FILE")" = 448241833
+          unzip -tq "$DATA_FILE"
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -83,6 +93,19 @@ jobs:
           APK=$(find project/app/build/outputs/apk/release/ -name "*.apk" | head -n 1)
           echo "Checking alignment for $APK"
           ./check_elf_alignment.sh "$APK"
+
+      - name: Sign APK for installation (non-release build)
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        run: |
+          APK=$(find project/app/build/outputs/apk/release/ -name "*.apk" | head -n 1)
+          test -n "$APK"
+          "$ANDROID_SDK_ROOT/build-tools/$ANDROID_BUILD_TOOLS/apksigner" sign \
+            --ks "$HOME/.android/debug.keystore" \
+            --ks-key-alias androiddebugkey \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            "$APK"
+          "$ANDROID_SDK_ROOT/build-tools/$ANDROID_BUILD_TOOLS/apksigner" verify "$APK"
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
